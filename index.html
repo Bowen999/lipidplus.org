@@ -3,82 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LIPID+ — Under Construction</title>
-  <meta name="description" content="LIPID+ (lipidplus.org) is currently under construction.">
-  <meta name="theme-color" content="#FAFBFD" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#080C14" media="(prefers-color-scheme: dark)">
+  <title>LIPID+</title>
+  <meta name="description" content="LIPID+ — Under Construction">
+  <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F2348" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="LIPID+">
-  <meta property="og:description" content="lipidplus.org — Currently under construction.">
+  <meta property="og:description" content="Under Construction">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lipidplus.org/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #FAFBFD;
-      --ink: #0B1220;
-      --ink-secondary: #526075;
-      --ink-muted: #8A96A8;
-      --hairline: rgba(15, 23, 42, 0.08);
-      --pill-bg: rgba(255, 255, 255, 0.72);
-      --brand-primary: #2B74B9;
-      --brand-accent: #3EA6D6;
-      --lipid-outer: #3B82C4;
-      --lipid-inner: #46B1E1;
-      --lipid-tail-outer: rgba(59, 130, 196, 0.46);
-      --lipid-tail-inner: rgba(70, 177, 225, 0.46);
-      --lipid-halo: rgba(70, 177, 225, 0.065);
-      --orbit-ring: rgba(15, 23, 42, 0.08);
-      --glow-a: rgba(70, 177, 225, 0.11);
-      --glow-b: rgba(78, 149, 217, 0.07);
-      --dot-grid: rgba(15, 23, 42, 0.06);
-      --control-hover: rgba(15, 23, 42, 0.05);
+      --bg: #F7F9FC;
+      --c-blue: #296BD6;
+      --c-teal: #0A84AB;
+      --c-core: #0F2348;
+      --caption: rgba(15, 35, 72, 0.54);
+      --rail: rgba(15, 35, 72, 0.055);
+      --tick: rgba(15, 35, 72, 0.14);
+      --aura-v: rgba(41, 107, 214, 0.065);
+      --aura-h: rgba(10, 132, 171, 0.065);
+      --mark-shadow: drop-shadow(0 18px 36px rgba(15, 35, 72, 0.08));
+      --grain-opacity: 0.022;
+      --mark: clamp(192px, 34vmin, 276px);
     }
 
     @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --bg: #080C14;
-        --ink: #F1F5F9;
-        --ink-secondary: #94A3B8;
-        --ink-muted: #7D8DA3;
-        --hairline: rgba(148, 163, 184, 0.12);
-        --pill-bg: rgba(15, 23, 42, 0.6);
-        --brand-primary: #5BA4E6;
-        --brand-accent: #56C2F0;
-        --lipid-outer: #5BA4E6;
-        --lipid-inner: #56C2F0;
-        --lipid-tail-outer: rgba(91, 164, 230, 0.42);
-        --lipid-tail-inner: rgba(86, 194, 240, 0.42);
-        --lipid-halo: rgba(86, 194, 240, 0.055);
-        --orbit-ring: rgba(148, 163, 184, 0.12);
-        --glow-a: rgba(86, 194, 240, 0.10);
-        --glow-b: rgba(59, 130, 196, 0.07);
-        --dot-grid: rgba(148, 163, 184, 0.07);
-        --control-hover: rgba(148, 163, 184, 0.10);
+      :root {
+        --bg: #0F2348;
+        --c-blue: #6FA8F2;
+        --c-teal: #4FC7E3;
+        --c-core: #EAF5FD;
+        --caption: rgba(234, 245, 253, 0.64);
+        --rail: rgba(234, 245, 253, 0.06);
+        --tick: rgba(234, 245, 253, 0.16);
+        --aura-v: rgba(111, 168, 242, 0.11);
+        --aura-h: rgba(79, 199, 227, 0.095);
+        --mark-shadow: drop-shadow(0 20px 44px rgba(3, 10, 26, 0.42));
+        --grain-opacity: 0.032;
       }
-    }
-
-    :root[data-theme="dark"] {
-      --bg: #080C14;
-      --ink: #F1F5F9;
-      --ink-secondary: #94A3B8;
-      --ink-muted: #7D8DA3;
-      --hairline: rgba(148, 163, 184, 0.12);
-      --pill-bg: rgba(15, 23, 42, 0.6);
-      --brand-primary: #5BA4E6;
-      --brand-accent: #56C2F0;
-      --lipid-outer: #5BA4E6;
-      --lipid-inner: #56C2F0;
-      --lipid-tail-outer: rgba(91, 164, 230, 0.42);
-      --lipid-tail-inner: rgba(86, 194, 240, 0.42);
-      --lipid-halo: rgba(86, 194, 240, 0.055);
-      --orbit-ring: rgba(148, 163, 184, 0.12);
-      --glow-a: rgba(86, 194, 240, 0.10);
-      --glow-b: rgba(59, 130, 196, 0.07);
-      --dot-grid: rgba(148, 163, 184, 0.07);
-      --control-hover: rgba(148, 163, 184, 0.10);
     }
 
     *, *::before, *::after {
@@ -87,593 +53,285 @@
       padding: 0;
     }
 
-    html {
+    html, body {
       height: 100%;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      text-rendering: optimizeLegibility;
     }
 
     body {
       min-height: 100svh;
       background-color: var(--bg);
-      color: var(--ink);
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      display: grid;
-      grid-template-rows: auto 1fr auto;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow: hidden;
       position: relative;
-      overflow-x: hidden;
-      transition: background-color 0.35s ease, color 0.35s ease;
     }
 
-    /* Architectural subtle ambient atmosphere */
-    .atmosphere {
+    /* Atmospheric dual-axis color field aligned with LIPID (vertical) & PLUS (horizontal) */
+    .field {
+      position: fixed;
+      inset: -40px;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 30% 62% at 50% 50%, var(--aura-v), transparent 72%),
+        radial-gradient(ellipse 62% 30% at 50% 50%, var(--aura-h), transparent 72%);
+      opacity: 0;
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+      animation: fadeIn 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
+    }
+
+    /* Fine archival paper grain */
+    .grain {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .atmosphere::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px);
-      background-size: 28px 28px;
-      mask-image: radial-gradient(ellipse 68% 62% at 50% 46%, black 0%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 68% 62% at 50% 46%, black 0%, transparent 100%);
-    }
-
-    .atmosphere::after {
-      content: "";
-      position: absolute;
-      top: -18vh;
-      left: 50%;
-      width: min(860px, 115vw);
-      height: min(620px, 75vh);
-      transform: translateX(-50%);
-      background:
-        radial-gradient(closest-side at 42% 45%, var(--glow-a), transparent 72%),
-        radial-gradient(closest-side at 60% 52%, var(--glow-b), transparent 76%);
-      filter: blur(20px);
-    }
-
-    /* Frame container */
-    header, main, footer {
-      position: relative;
       z-index: 1;
-      width: 100%;
-      max-width: 1040px;
-      margin-inline: auto;
-      padding-inline: clamp(1.25rem, 4vw, 2.75rem);
+      opacity: var(--grain-opacity);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
-    /* Top bar */
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: clamp(1.5rem, 3.5vh, 2.5rem);
-      padding-bottom: 1rem;
+    /* Swiss architectural drafting rails aligned mathematically to the exact bar edges (± mark/12) */
+    .rails {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
       opacity: 0;
-      animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
+      animation: fadeIn 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
     }
 
-    .domain-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.72rem;
-      font-weight: 500;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      user-select: none;
-    }
-
-    .domain-mark {
-      width: 14px;
-      height: 14px;
-      color: var(--brand-accent);
-      flex-shrink: 0;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.38rem 0.78rem;
-      border-radius: 999px;
-      border: 1px solid var(--hairline);
-      background: var(--pill-bg);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.68rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ink-secondary);
-      transition: border-color 0.3s ease, background-color 0.3s ease;
-    }
-
-    .status-dot {
-      position: relative;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--brand-accent);
-      flex-shrink: 0;
-    }
-
-    .status-dot::after {
-      content: "";
+    .rail-v,
+    .rail-h {
       position: absolute;
-      inset: -3px;
-      border-radius: 50%;
-      border: 1px solid var(--brand-accent);
-      opacity: 0;
-      animation: pulseRing 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
 
-    /* Main centerpiece */
+    .rail-v {
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(
+        180deg,
+        transparent 0%,
+        var(--rail) 22%,
+        var(--rail) 78%,
+        transparent 100%
+      );
+    }
+
+    .rail-v.left  { left: calc(50% - var(--mark) / 12); }
+    .rail-v.right { left: calc(50% + var(--mark) / 12); }
+
+    .rail-h {
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--rail) 22%,
+        var(--rail) 78%,
+        transparent 100%
+      );
+    }
+
+    .rail-h.top    { top: calc(50% - var(--mark) / 12); }
+    .rail-h.bottom { top: calc(50% + var(--mark) / 12); }
+
+    /* Subtle registration ticks right outside the four arm tips */
+    .tick {
+      position: absolute;
+      background: var(--tick);
+    }
+
+    .tick-t, .tick-b {
+      left: 50%;
+      width: 1px;
+      height: 10px;
+      transform: translateX(-0.5px);
+    }
+    .tick-t { top: calc(50% - var(--mark) * 0.445 - 24px); }
+    .tick-b { top: calc(50% + var(--mark) * 0.445 + 14px); }
+
+    .tick-l, .tick-r {
+      top: 50%;
+      height: 1px;
+      width: 10px;
+      transform: translateY(-0.5px);
+    }
+    .tick-l { left: calc(50% - var(--mark) * 0.445 - 24px); }
+    .tick-r { left: calc(50% + var(--mark) * 0.445 + 14px); }
+
+    /* Main stage: logo dead-center so its axes lock onto the architectural rails */
     main {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding-top: 1.5rem;
-      padding-bottom: clamp(2.5rem, 6vh, 4.5rem);
-    }
-
-    .emblem-wrap {
-      width: clamp(148px, 24vw, 184px);
-      height: clamp(148px, 24vw, 184px);
-      margin-bottom: clamp(1.5rem, 3.2vh, 2.25rem);
       position: relative;
-      opacity: 0;
-      transform: translateY(10px) scale(0.97);
-      animation: riseIn 1s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards;
-      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 3;
+      width: 100%;
+      height: 100svh;
     }
 
-    .emblem-wrap svg {
+    .mark-stage {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: var(--mark);
+      height: var(--mark);
+      transform: translate(-50%, -50%);
+    }
+
+    .mark-svg {
       width: 100%;
       height: 100%;
       display: block;
-      overflow: visible;
-      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: transform;
+      filter: var(--mark-shadow);
     }
 
-    .orbit-outer {
-      transform-origin: 100px 100px;
-      animation: spinCW 96s linear infinite;
+    /* Choreographed construction from the center origin P outward */
+    .arm-v {
+      fill: var(--c-blue);
+      clip-path: inset(41.67% 0 41.67% 0);
+      animation: revealV 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.20s forwards;
     }
 
-    .orbit-inner {
-      transform-origin: 100px 100px;
-      animation: spinCCW 128s linear infinite;
+    .arm-h {
+      fill: var(--c-teal);
+      clip-path: inset(0 41.67% 0 41.67%);
+      animation: revealH 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.28s forwards;
     }
 
-    .wordmark {
-      font-size: clamp(2.45rem, 6.2vw, 4.1rem);
-      font-weight: 600;
-      letter-spacing: -0.045em;
-      line-height: 1.02;
-      color: var(--ink);
-      display: inline-flex;
-      align-items: baseline;
-      gap: 0.02em;
+    .arm-core {
+      fill: var(--c-core);
       opacity: 0;
-      transform: translateY(12px);
-      animation: riseIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.24s forwards;
+      transform-origin: 240px 240px;
+      transform: scale(0.86);
+      animation: coreIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
     }
 
-    .wordmark-plus {
-      background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-accent) 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+    /* Single quiet typographic line — nothing else */
+    .status {
+      position: absolute;
+      left: 50%;
+      top: calc(50% + var(--mark) * 0.48 + clamp(24px, 4.4vh, 42px));
+      transform: translateX(-50%);
+      font-size: clamp(0.68rem, 1.05vw, 0.76rem);
       font-weight: 500;
-      transform: translateY(-0.04em);
-      display: inline-block;
-    }
-
-    .divider {
-      width: 44px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--brand-accent) 50%, transparent);
-      margin-block: clamp(1.25rem, 2.8vh, 1.85rem);
+      letter-spacing: 0.30em;
+      text-indent: 0.30em;
+      text-transform: uppercase;
+      color: var(--caption);
+      white-space: nowrap;
+      user-select: none;
       opacity: 0;
-      animation: fadeIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.36s forwards;
-    }
-
-    .headline {
-      font-family: "Newsreader", Georgia, "Songti SC", "Noto Serif SC", serif;
-      font-style: italic;
-      font-weight: 400;
-      font-size: clamp(1.35rem, 2.7vw, 1.85rem);
-      line-height: 1.35;
-      letter-spacing: -0.01em;
-      color: var(--ink);
-      margin-bottom: 0.85rem;
-      opacity: 0;
-      transform: translateY(10px);
-      animation: riseIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.42s forwards;
-    }
-
-    html[lang="zh"] .headline {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      font-style: normal;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-    }
-
-    .subcopy {
-      max-width: 38ch;
-      font-size: clamp(0.9rem, 1.45vw, 0.98rem);
-      line-height: 1.75;
-      color: var(--ink-secondary);
-      font-weight: 400;
-      opacity: 0;
-      transform: translateY(10px);
-      animation: riseIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.52s forwards;
-    }
-
-    /* Footer */
-    footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      padding-top: 1.25rem;
-      padding-bottom: clamp(1.4rem, 3.2vh, 2.25rem);
-      border-top: 1px solid var(--hairline);
-      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      opacity: 0;
-      animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
-    }
-
-    .footer-controls {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-
-    .ctrl-btn {
-      appearance: none;
-      border: none;
-      background: transparent;
-      color: var(--ink-muted);
-      font: inherit;
-      letter-spacing: 0.08em;
-      padding: 0.32rem 0.55rem;
-      border-radius: 6px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      transition: color 0.2s ease, background-color 0.2s ease;
-    }
-
-    .ctrl-btn:hover {
-      color: var(--ink);
-      background: var(--control-hover);
-    }
-
-    .ctrl-btn:focus-visible {
-      outline: 1.5px solid var(--brand-accent);
-      outline-offset: 2px;
-    }
-
-    .ctrl-sep {
-      width: 1px;
-      height: 11px;
-      background: var(--hairline);
-      margin-inline: 0.15rem;
-    }
-
-    .theme-icon {
-      width: 13px;
-      height: 13px;
-      display: block;
+      animation:
+        captionIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.62s forwards,
+        breathe 4.8s ease-in-out 1.7s infinite;
     }
 
     @keyframes fadeIn {
       from { opacity: 0; }
-      to { opacity: 1; }
+      to   { opacity: 1; }
     }
 
-    @keyframes riseIn {
+    @keyframes coreIn {
       from {
         opacity: 0;
-        transform: translateY(12px) scale(0.985);
+        transform: scale(0.86);
       }
       to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: scale(1);
       }
     }
 
-    @keyframes spinCW {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
+    @keyframes revealV {
+      from { clip-path: inset(41.67% 0 41.67% 0); }
+      to   { clip-path: inset(0 0 0 0); }
     }
 
-    @keyframes spinCCW {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(-360deg); }
+    @keyframes revealH {
+      from { clip-path: inset(0 41.67% 0 41.67%); }
+      to   { clip-path: inset(0 0 0 0); }
     }
 
-    @keyframes pulseRing {
-      0% {
-        transform: scale(0.85);
-        opacity: 0.7;
-      }
-      70%, 100% {
-        transform: scale(2.35);
+    @keyframes captionIn {
+      from {
         opacity: 0;
+        transform: translate(-50%, 6px);
       }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+
+    @keyframes breathe {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.72; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .orbit-outer,
-      .orbit-inner,
-      .status-dot::after {
-        animation: none;
-      }
-      header, .emblem-wrap, .wordmark, .divider, .headline, .subcopy, footer {
+      .field, .rails, .arm-core, .status {
         animation: none;
         opacity: 1;
         transform: none;
       }
-    }
-
-    @media (max-width: 520px) {
-      .status-pill {
-        font-size: 0.62rem;
-        padding: 0.32rem 0.65rem;
+      .status {
+        transform: translateX(-50%);
       }
-      .domain-tag {
-        font-size: 0.66rem;
-      }
-      footer {
-        font-size: 0.66rem;
+      .arm-v, .arm-h {
+        animation: none;
+        clip-path: none;
       }
     }
   </style>
 </head>
 <body>
-  <div class="atmosphere" aria-hidden="true"></div>
-
-  <header>
-    <div class="domain-tag">
-      <svg class="domain-mark" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-        <circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
-        <path d="M8 4.75V11.25M4.75 8H11.25" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
-      </svg>
-      <span>lipidplus.org</span>
-    </div>
-    <div class="status-pill" role="status" aria-live="polite">
-      <span class="status-dot" aria-hidden="true"></span>
-      <span id="status-text">Under Construction</span>
-    </div>
-  </header>
+  <div class="field" id="field" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="rails" aria-hidden="true">
+    <span class="rail-v left"></span>
+    <span class="rail-v right"></span>
+    <span class="rail-h top"></span>
+    <span class="rail-h bottom"></span>
+    <span class="tick tick-t"></span>
+    <span class="tick tick-b"></span>
+    <span class="tick tick-l"></span>
+    <span class="tick tick-r"></span>
+  </div>
 
   <main>
-    <div class="emblem-wrap" aria-hidden="true">
-      <svg id="emblem-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="plusGrad" x1="88" y1="88" x2="112" y2="112" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="var(--brand-primary)"/>
-            <stop offset="100%" stop-color="var(--brand-accent)"/>
-          </linearGradient>
-
-          <!-- Single outer leaflet phospholipid unit at 12 o'clock -->
-          <g id="lipid-out">
-            <path d="M97.9 23.4 C96.7 26.8 99.1 30.0 98.1 33.2" stroke="var(--lipid-tail-outer)" stroke-width="1.05" stroke-linecap="round"/>
-            <path d="M102.1 23.4 C103.3 26.8 100.9 30.0 101.9 33.2" stroke="var(--lipid-tail-outer)" stroke-width="1.05" stroke-linecap="round"/>
-            <circle cx="100" cy="20" r="2.75" fill="var(--lipid-outer)"/>
-          </g>
-
-          <!-- Single inner leaflet phospholipid unit at 12 o'clock -->
-          <g id="lipid-in">
-            <path d="M98.1 47.0 C97.0 43.8 99.2 40.8 98.3 37.6" stroke="var(--lipid-tail-inner)" stroke-width="1.05" stroke-linecap="round"/>
-            <path d="M101.9 47.0 C103.0 43.8 100.8 40.8 101.7 37.6" stroke="var(--lipid-tail-inner)" stroke-width="1.05" stroke-linecap="round"/>
-            <circle cx="100" cy="50" r="2.2" fill="var(--lipid-inner)"/>
-          </g>
-        </defs>
-
-        <!-- Architectural hairline reference circles -->
-        <circle cx="100" cy="100" r="92" stroke="var(--orbit-ring)" stroke-width="0.75" stroke-dasharray="2 5"/>
-        <circle cx="100" cy="100" r="64.6" stroke="var(--lipid-halo)" stroke-width="25"/>
-        <circle cx="100" cy="100" r="30" stroke="var(--orbit-ring)" stroke-width="0.75"/>
-
-        <!-- Outer phospholipid leaflet (20 units, 18deg apart) -->
-        <g class="orbit-outer">
-          <use href="#lipid-out" transform="rotate(0 100 100)"/>
-          <use href="#lipid-out" transform="rotate(18 100 100)"/>
-          <use href="#lipid-out" transform="rotate(36 100 100)"/>
-          <use href="#lipid-out" transform="rotate(54 100 100)"/>
-          <use href="#lipid-out" transform="rotate(72 100 100)"/>
-          <use href="#lipid-out" transform="rotate(90 100 100)"/>
-          <use href="#lipid-out" transform="rotate(108 100 100)"/>
-          <use href="#lipid-out" transform="rotate(126 100 100)"/>
-          <use href="#lipid-out" transform="rotate(144 100 100)"/>
-          <use href="#lipid-out" transform="rotate(162 100 100)"/>
-          <use href="#lipid-out" transform="rotate(180 100 100)"/>
-          <use href="#lipid-out" transform="rotate(198 100 100)"/>
-          <use href="#lipid-out" transform="rotate(216 100 100)"/>
-          <use href="#lipid-out" transform="rotate(234 100 100)"/>
-          <use href="#lipid-out" transform="rotate(252 100 100)"/>
-          <use href="#lipid-out" transform="rotate(270 100 100)"/>
-          <use href="#lipid-out" transform="rotate(288 100 100)"/>
-          <use href="#lipid-out" transform="rotate(306 100 100)"/>
-          <use href="#lipid-out" transform="rotate(324 100 100)"/>
-          <use href="#lipid-out" transform="rotate(342 100 100)"/>
-        </g>
-
-        <!-- Inner phospholipid leaflet (12 units, 30deg apart, staggered by 15deg) -->
-        <g class="orbit-inner">
-          <use href="#lipid-in" transform="rotate(15 100 100)"/>
-          <use href="#lipid-in" transform="rotate(45 100 100)"/>
-          <use href="#lipid-in" transform="rotate(75 100 100)"/>
-          <use href="#lipid-in" transform="rotate(105 100 100)"/>
-          <use href="#lipid-in" transform="rotate(135 100 100)"/>
-          <use href="#lipid-in" transform="rotate(165 100 100)"/>
-          <use href="#lipid-in" transform="rotate(195 100 100)"/>
-          <use href="#lipid-in" transform="rotate(225 100 100)"/>
-          <use href="#lipid-in" transform="rotate(255 100 100)"/>
-          <use href="#lipid-in" transform="rotate(285 100 100)"/>
-          <use href="#lipid-in" transform="rotate(315 100 100)"/>
-          <use href="#lipid-in" transform="rotate(345 100 100)"/>
-        </g>
-
-        <!-- Calm geometric plus focal core -->
-        <path d="M100 89V111M89 100H111" stroke="url(#plusGrad)" stroke-width="2.1" stroke-linecap="round"/>
+    <div class="mark-stage">
+      <svg class="mark-svg" id="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-label="LIPID+">
+        <title>LIPID+</title>
+        <path class="arm-v" fill-rule="evenodd" d="M204.8 42.67L275.2 42.67A4.8 4.8 0 0 1 280 47.47L280 432.53A4.8 4.8 0 0 1 275.2 437.33L204.8 437.33A4.8 4.8 0 0 1 200 432.53L200 47.47A4.8 4.8 0 0 1 204.8 42.67ZM226.29 56L237.49 56L237.49 98.13L252.89 98.13L259.35 109.33L226.29 109.33ZM234.4 133.33L245.6 133.33L245.6 186.67L234.4 186.67ZM223.62 213.33L242.29 213.33A17.07 17.07 0 0 1 242.29 247.47L234.82 247.47L234.82 266.67L223.62 266.67ZM234.82 224.53L242.29 224.53A5.87 5.87 0 0 1 242.29 236.27L234.82 236.27ZM234.4 293.33L245.6 293.33L245.6 346.67L234.4 346.67ZM219 370.67L236.6 370.67A26.67 26.67 0 0 1 236.6 424L219 424ZM230.2 381.87L236.6 381.87A15.47 15.47 0 0 1 236.6 412.8L230.2 412.8Z"/>
+        <path class="arm-h" fill-rule="evenodd" d="M47.47 200L432.53 200A4.8 4.8 0 0 1 437.33 204.8L437.33 275.2A4.8 4.8 0 0 1 432.53 280L47.47 280A4.8 4.8 0 0 1 42.67 275.2L42.67 204.8A4.8 4.8 0 0 1 47.47 200ZM223.62 213.33L242.29 213.33A17.07 17.07 0 0 1 242.29 247.47L234.82 247.47L234.82 266.67L223.62 266.67ZM234.82 224.53L242.29 224.53A5.87 5.87 0 0 1 242.29 236.27L234.82 236.27ZM293.33 213.33L304.53 213.33L304.53 255.47L319.93 255.47L326.4 266.67L293.33 266.67ZM335.92 213.33L347.12 213.33L347.12 246.08A10.13 10.13 0 0 0 367.39 246.08L367.39 213.33L378.59 213.33L378.59 246.08A21.33 21.33 0 0 1 335.92 246.08ZM411.94 213.33L407.12 213.33A15.39 15.39 0 0 0 407.12 244.11A5.68 5.68 0 0 1 407.12 255.47L392.4 255.47L398.87 266.67L407.12 266.67A16.88 16.88 0 0 0 407.12 232.91A4.19 4.19 0 0 1 407.12 224.53L418.41 224.53Z"/>
+        <path class="arm-core" fill-rule="evenodd" d="M200 200L280 200L280 280L200 280ZM223.62 213.33L242.29 213.33A17.07 17.07 0 0 1 242.29 247.47L234.82 247.47L234.82 266.67L223.62 266.67ZM234.82 224.53L242.29 224.53A5.87 5.87 0 0 1 242.29 236.27L234.82 236.27Z"/>
       </svg>
     </div>
 
-    <h1 class="wordmark">
-      <span>LIPID</span><span class="wordmark-plus">+</span>
-    </h1>
-
-    <div class="divider" aria-hidden="true"></div>
-
-    <p class="headline" id="headline">Site under construction.</p>
-    <p class="subcopy" id="subcopy">
-      We are carefully crafting a new home for LIPID+. Please check back soon.
-    </p>
+    <p class="status">Under Construction</p>
   </main>
-
-  <footer>
-    <span>&copy; <span id="year">2026</span> LIPID+</span>
-    <div class="footer-controls">
-      <button type="button" class="ctrl-btn" id="lang-btn" aria-label="Switch language">中文</button>
-      <span class="ctrl-sep" aria-hidden="true"></span>
-      <button type="button" class="ctrl-btn" id="theme-btn" aria-label="Toggle color theme">
-        <svg class="theme-icon" id="theme-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="8" cy="8" r="3"/>
-          <path d="M8 1.75V3M8 13V14.25M1.75 8H3M13 8H14.25M3.58 3.58L4.46 4.46M11.54 11.54L12.42 12.42M12.42 3.58L11.54 4.46M4.46 11.54L3.58 12.42"/>
-        </svg>
-      </button>
-    </div>
-  </footer>
 
   <script>
     (function () {
-      const yearEl = document.getElementById("year");
-      const currentYear = new Date().getFullYear();
-      if (yearEl && currentYear >= 2026) yearEl.textContent = String(currentYear);
-
-      const copy = {
-        en: {
-          title: "LIPID+ — Under Construction",
-          status: "Under Construction",
-          headline: "Site under construction.",
-          subcopy: "We are carefully crafting a new home for LIPID+. Please check back soon.",
-          langToggle: "中文"
-        },
-        zh: {
-          title: "LIPID+ — 正在建设中",
-          status: "正在建设中",
-          headline: "网站正在建设中",
-          subcopy: "我们正在用心打造 LIPID+ 全新主页，敬请期待。",
-          langToggle: "EN"
+      const field = document.getElementById("field");
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+      if (!field || reduced.matches) return;
+      let raf = 0;
+      let tx = 0;
+      let ty = 0;
+      window.addEventListener("pointermove", function (e) {
+        if (e.pointerType !== "mouse") return;
+        tx = ((e.clientX / window.innerWidth) - 0.5) * 28;
+        ty = ((e.clientY / window.innerHeight) - 0.5) * 28;
+        if (!raf) {
+          raf = requestAnimationFrame(function () {
+            field.style.transform = "translate3d(" + tx.toFixed(2) + "px, " + ty.toFixed(2) + "px, 0)";
+            raf = 0;
+          });
         }
-      };
-
-      const statusEl = document.getElementById("status-text");
-      const headlineEl = document.getElementById("headline");
-      const subcopyEl = document.getElementById("subcopy");
-      const langBtn = document.getElementById("lang-btn");
-
-      let lang = "en";
-      try {
-        const savedLang = localStorage.getItem("lipidplus-lang");
-        if (savedLang === "en" || savedLang === "zh") lang = savedLang;
-      } catch (_) {}
-
-      function applyLang(next) {
-        lang = next;
-        document.documentElement.lang = lang;
-        document.title = copy[lang].title;
-        statusEl.textContent = copy[lang].status;
-        headlineEl.textContent = copy[lang].headline;
-        subcopyEl.textContent = copy[lang].subcopy;
-        langBtn.textContent = copy[lang].langToggle;
-        try { localStorage.setItem("lipidplus-lang", lang); } catch (_) {}
-      }
-
-      applyLang(lang);
-      langBtn.addEventListener("click", function () {
-        applyLang(lang === "en" ? "zh" : "en");
-      });
-
-      const themeBtn = document.getElementById("theme-btn");
-      const themeIcon = document.getElementById("theme-icon");
-      const mqDark = window.matchMedia("(prefers-color-scheme: dark)");
-
-      function isDark() {
-        const explicit = document.documentElement.getAttribute("data-theme");
-        if (explicit) return explicit === "dark";
-        return mqDark.matches;
-      }
-
-      function renderThemeIcon() {
-        if (isDark()) {
-          themeIcon.innerHTML =
-            '<circle cx="8" cy="8" r="3"/><path d="M8 1.75V3M8 13V14.25M1.75 8H3M13 8H14.25M3.58 3.58L4.46 4.46M11.54 11.54L12.42 12.42M12.42 3.58L11.54 4.46M4.46 11.54L3.58 12.42"/>';
-          themeBtn.setAttribute("aria-label", "Switch to light mode");
-        } else {
-          themeIcon.innerHTML =
-            '<path d="M13.25 9.6A5.5 5.5 0 0 1 6.4 2.75a5.5 5.5 0 1 0 6.85 6.85Z"/>';
-          themeBtn.setAttribute("aria-label", "Switch to dark mode");
-        }
-      }
-
-      try {
-        const savedTheme = localStorage.getItem("lipidplus-theme");
-        if (savedTheme === "light" || savedTheme === "dark") {
-          document.documentElement.setAttribute("data-theme", savedTheme);
-        }
-      } catch (_) {}
-      renderThemeIcon();
-
-      themeBtn.addEventListener("click", function () {
-        const next = isDark() ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", next);
-        try { localStorage.setItem("lipidplus-theme", next); } catch (_) {}
-        renderThemeIcon();
-      });
-
-      mqDark.addEventListener("change", renderThemeIcon);
-
-      // Subtle pointer parallax on desktop for the lipid vesicle emblem
-      const emblemSvg = document.getElementById("emblem-svg");
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-      if (emblemSvg && !reducedMotion.matches) {
-        let raf = 0;
-        let tx = 0;
-        let ty = 0;
-        window.addEventListener("pointermove", function (e) {
-          if (e.pointerType !== "mouse") return;
-          tx = ((e.clientX / window.innerWidth) - 0.5) * 9;
-          ty = ((e.clientY / window.innerHeight) - 0.5) * 9;
-          if (!raf) {
-            raf = requestAnimationFrame(function () {
-              emblemSvg.style.transform = "translate3d(" + tx.toFixed(2) + "px, " + ty.toFixed(2) + "px, 0)";
-              raf = 0;
-            });
-          }
-        }, { passive: true });
-      }
+      }, { passive: true });
     })();
   </script>
 </body>
