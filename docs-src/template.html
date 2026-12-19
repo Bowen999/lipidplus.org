@@ -6,62 +6,64 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{title}} — {{site}}</title>
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0B1A37" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F2348" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="{{title}} — {{site}}">
   <meta property="og:type" content="article">
-  <script>try{var t=localStorage.getItem("lipidplus-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <script>try{var t=localStorage.getItem("lipidplus.theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
   <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/docs.css">
 </head>
-<body data-page="{{slug}}">
-  <a class="skip" href="#content">跳到正文</a>
-
-  <header class="top">
-    <a class="brand" href="../" aria-label="LIPID+ 首页">
-      <img class="logo logo-light" src="assets/brand/lockup-light.svg" alt="" width="153" height="34">
-      <img class="logo logo-dark" src="assets/brand/lockup-dark.svg" alt="" width="153" height="34">
+<body>
+<div class="docs" id="docs">
+  <header class="docs-top">
+    <button type="button" class="docs-menu" id="docs-menu" aria-label="打开目录" aria-expanded="false" aria-controls="docs-nav">
+      <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+    <a class="docs-brand" href="{{first}}">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g transform="translate(16 16)"><path class="lg-star" fill-rule="evenodd" d="M0 -15C1.35 -10.05 2.625 -6.975 4.8 -4.8C6.975 -2.625 10.05 -1.35 15 0C10.05 1.35 6.975 2.625 4.8 4.8C2.625 6.975 1.35 10.05 0 15C-1.35 10.05 -2.625 6.975 -4.8 4.8C-6.975 2.625 -10.05 1.35 -15 0C-10.05 -1.35 -6.975 -2.625 -4.8 -4.8C-2.625 -6.975 -1.35 -10.05 0 -15ZM-0.99 -3.75L-0.99 -0.99L-3.75 -0.99L-3.75 0.99L-0.99 0.99L-0.99 3.75L0.99 3.75L0.99 0.99L3.75 0.99L3.75 -0.99L0.99 -0.99L0.99 -3.75Z"/><path class="lg-facet" d="M4.8 -4.8C6.975 -2.625 10.05 -1.35 15 0Q9.375 0.619 3.75 0L3.75 -0.99L0.99 -0.99Q3.105 -2.685 4.8 -4.8Z"/><path class="lg-facet" d="M4.8 4.8C2.625 6.975 1.35 10.05 0 15Q-0.619 9.375 0 3.75L0.99 3.75L0.99 0.99Q2.685 3.105 4.8 4.8Z"/><path class="lg-facet" d="M-4.8 4.8C-6.975 2.625 -10.05 1.35 -15 0Q-9.375 -0.619 -3.75 0L-3.75 0.99L-0.99 0.99Q-3.105 2.685 -4.8 4.8Z"/><path class="lg-facet" d="M-4.8 -4.8C-2.625 -6.975 -1.35 -10.05 0 -15Q0.619 -9.375 0 -3.75L-0.99 -3.75L-0.99 -0.99Q-2.685 -3.105 -4.8 -4.8Z"/></g></svg>
+      <span class="docs-brand-name">LIPID+</span><span class="docs-brand-tag">文档</span>
     </a>
-    <span class="section-name">文档</span>
-    <span class="grow"></span>
-    <div class="theme" role="group" aria-label="外观">
-      <button type="button" data-theme-set="light" aria-pressed="false" title="浅色" aria-label="浅色"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1"/></svg></button>
-      <button type="button" data-theme-set="system" aria-pressed="true" title="跟随系统" aria-label="跟随系统"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="8" rx="1.5"/><path d="M6 14h4M8 11v3"/></svg></button>
-      <button type="button" data-theme-set="dark" aria-pressed="false" title="深色" aria-label="深色"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.5 5.5 0 0 1 6.4 2.5a5.5 5.5 0 1 0 7.1 7.1z"/></svg></button>
+    <div class="docs-top-actions">
+      <a class="docs-back" href="../">← 返回 LIPID+</a>
+      <button type="button" class="rail-btn" id="theme" title="外观：跟随系统" aria-label="外观：跟随系统">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <g data-theme-icon="light" hidden><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g>
+          <g data-theme-icon="system"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></g>
+          <g data-theme-icon="dark" hidden><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></g>
+        </svg>
+      </button>
     </div>
-    <button class="menu" id="menu" type="button" aria-controls="sidebar" aria-expanded="false">目录</button>
   </header>
+  <div class="docs-backdrop" id="docs-backdrop" aria-hidden="true"></div>
 
-  <div class="layout">
-    <nav class="sidebar" id="sidebar" aria-label="文档目录">
-      <label class="search">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
-        <input id="search" type="search" placeholder="搜索页面" autocomplete="off" spellcheck="false" aria-label="搜索页面">
-        <kbd aria-hidden="true">/</kbd>
-      </label>
-      <div class="groups">
+  <nav class="docs-nav" id="docs-nav" aria-label="文档目录">
+    <label class="docs-search">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+      <input id="docs-search" type="search" placeholder="搜索页面" autocomplete="off" spellcheck="false" aria-label="搜索页面">
+      <kbd aria-hidden="true">/</kbd>
+    </label>
 {{sidebar}}
-      </div>
-      <p class="no-match" id="no-match" hidden>没有匹配的页面</p>
-    </nav>
+    <p class="docs-nomatch" id="docs-nomatch" hidden>没有匹配的页面</p>
+  </nav>
 
-    <main id="content">
-      <article>
-        <header class="page-head">
-          <p class="kicker"><i class="star" aria-hidden="true"></i>{{group}}</p>
-          <h1>{{title}}</h1>
-        </header>
+  <main class="docs-main" id="content">
+    <div class="docs-page">
+      <article class="docs-article">
+        <div class="docs-eyebrow">{{group}}</div>
+        <h1>{{title}}</h1>
+        <div class="doc-body">
 {{content}}
+        </div>
+        <nav class="docs-pager" aria-label="上一页和下一页">{{pager}}</nav>
       </article>
-      <nav class="pager" aria-label="上一页和下一页">{{pager}}</nav>
-    </main>
-
-    <aside class="toc" aria-label="本页内容">{{toc}}</aside>
-  </div>
-
-  <script src="assets/docs.js"></script>
+      <aside class="docs-toc" aria-label="本页内容">{{toc}}</aside>
+    </div>
+  </main>
+</div>
+<script src="assets/docs.js"></script>
 </body>
 </html>
