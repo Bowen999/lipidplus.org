@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+{{mark}}
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{title}} — {{site}}</title>
+  <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F2348" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="{{title}} — {{site}}">
+  <meta property="og:type" content="article">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/docs.css">
+</head>
+<body data-page="{{slug}}">
+  <a class="skip" href="#content">跳到正文</a>
+
+  <header class="top">
+    <a class="brand" href="../" aria-label="LIPID+ 首页">
+      <img src="../favicon.svg" alt="" width="20" height="20">
+      <span>LIPID+</span>
+    </a>
+    <span class="caption tag">文档</span>
+    <span class="grow"></span>
+    <a class="home" href="../">返回首页</a>
+    <button class="menu" id="menu" type="button" aria-controls="sidebar" aria-expanded="false">目录</button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" id="sidebar" aria-label="文档目录">
+{{sidebar}}
+    </nav>
+
+    <main id="content">
+      <article>
+        <p class="caption kicker">{{group}}</p>
+        <h1>{{title}}</h1>
+{{content}}
+      </article>
+      <nav class="pager" aria-label="上一页和下一页">{{pager}}</nav>
+    </main>
+
+    <aside class="toc" aria-label="本页内容">{{toc}}</aside>
+  </div>
+
+  <script src="assets/docs.js"></script>
+</body>
+</html>

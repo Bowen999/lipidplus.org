@@ -1,0 +1,61 @@
+[
+  {
+    "group": "开始使用",
+    "pages": [
+      "overview",
+      "quick-start",
+      "install"
+    ]
+  },
+  {
+    "group": "基本概念",
+    "pages": [
+      "steps",
+      "inputs",
+      "levels",
+      "reading-results",
+      "fdr",
+      "privacy"
+    ]
+  },
+  {
+    "group": "桌面版",
+    "pages": [
+      "desktop-input",
+      "desktop-confirm",
+      "desktop-annotate",
+      "desktop-results",
+      "desktop-settings"
+    ]
+  },
+  {
+    "group": "Dashboard",
+    "pages": [
+      "dashboard-overview",
+      "dashboard-classes",
+      "dashboard-table",
+      "dashboard-run"
+    ]
+  },
+  {
+    "group": "输出文件",
+    "pages": [
+      "result-csv",
+      "files"
+    ]
+  },
+  {
+    "group": "参考",
+    "pages": [
+      "codes",
+      "parameters",
+      "cli",
+      "classes",
+      "method",
+      "faq",
+      "changelog",
+      "cite",
+      "contact"
+    ]
+  }
+]
