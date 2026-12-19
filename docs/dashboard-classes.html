@@ -5,14 +5,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Classes — LIPID+ 文档</title>
+  <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0F2348" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0B1A37" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="Classes — LIPID+ 文档">
   <meta property="og:type" content="article">
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script>try{var t=localStorage.getItem("lipidplus-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/docs.css">
 </head>
 <body data-page="dashboard-classes">
@@ -20,77 +22,91 @@
 
   <header class="top">
     <a class="brand" href="../" aria-label="LIPID+ 首页">
-      <img src="../favicon.svg" alt="" width="20" height="20">
-      <span>LIPID+</span>
+      <img class="logo logo-light" src="assets/brand/lockup-light.svg" alt="" width="153" height="34">
+      <img class="logo logo-dark" src="assets/brand/lockup-dark.svg" alt="" width="153" height="34">
     </a>
-    <span class="caption tag">文档</span>
+    <span class="section-name">文档</span>
     <span class="grow"></span>
-    <a class="home" href="../">返回首页</a>
+    <div class="theme" role="group" aria-label="外观">
+      <button type="button" data-theme-set="light" aria-pressed="false" title="浅色" aria-label="浅色"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1"/></svg></button>
+      <button type="button" data-theme-set="system" aria-pressed="true" title="跟随系统" aria-label="跟随系统"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="8" rx="1.5"/><path d="M6 14h4M8 11v3"/></svg></button>
+      <button type="button" data-theme-set="dark" aria-pressed="false" title="深色" aria-label="深色"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.5 5.5 0 0 1 6.4 2.5a5.5 5.5 0 1 0 7.1 7.1z"/></svg></button>
+    </div>
     <button class="menu" id="menu" type="button" aria-controls="sidebar" aria-expanded="false">目录</button>
   </header>
 
   <div class="layout">
     <nav class="sidebar" id="sidebar" aria-label="文档目录">
-<div class="group"><p class="caption">开始使用</p><ul>
-<li><a href="overview">概览</a></li>
-<li><a href="quick-start">快速上手</a></li>
-<li><a href="install">安装</a></li>
+      <label class="search">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+        <input id="search" type="search" placeholder="搜索页面" autocomplete="off" spellcheck="false" aria-label="搜索页面">
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+      <div class="groups">
+<div class="group"><p>开始使用</p><ul>
+<li><a href="overview"><i class="star" aria-hidden="true"></i><span class="label">概览</span></a></li>
+<li><a href="quick-start"><i class="star" aria-hidden="true"></i><span class="label">快速上手</span></a></li>
+<li><a href="install"><i class="star" aria-hidden="true"></i><span class="label">安装</span></a></li>
 </ul></div>
-<div class="group"><p class="caption">基本概念</p><ul>
-<li><a href="steps">四个步骤</a></li>
-<li><a href="inputs">输入与格式</a></li>
-<li><a href="levels">命名层级</a></li>
-<li><a href="reading-results">读懂结果</a></li>
-<li><a href="fdr">FDR</a></li>
-<li><a href="privacy">隐私与离线</a></li>
+<div class="group"><p>基本概念</p><ul>
+<li><a href="steps"><i class="star" aria-hidden="true"></i><span class="label">四个步骤</span></a></li>
+<li><a href="inputs"><i class="star" aria-hidden="true"></i><span class="label">输入与格式</span></a></li>
+<li><a href="levels"><i class="star" aria-hidden="true"></i><span class="label">命名层级</span></a></li>
+<li><a href="reading-results"><i class="star" aria-hidden="true"></i><span class="label">读懂结果</span></a></li>
+<li><a href="fdr"><i class="star" aria-hidden="true"></i><span class="label">FDR</span></a></li>
+<li><a href="privacy"><i class="star" aria-hidden="true"></i><span class="label">隐私与离线</span></a></li>
 </ul></div>
-<div class="group"><p class="caption">桌面版</p><ul>
-<li><a href="desktop-input">Input</a></li>
-<li><a href="desktop-confirm">Confirm</a></li>
-<li><a href="desktop-annotate">Annotate</a></li>
-<li><a href="desktop-results">Results</a></li>
-<li><a href="desktop-settings">Settings</a></li>
+<div class="group"><p>桌面版</p><ul>
+<li><a href="desktop-input"><i class="star" aria-hidden="true"></i><span class="label">Input</span></a></li>
+<li><a href="desktop-confirm"><i class="star" aria-hidden="true"></i><span class="label">Confirm</span></a></li>
+<li><a href="desktop-annotate"><i class="star" aria-hidden="true"></i><span class="label">Annotate</span></a></li>
+<li><a href="desktop-results"><i class="star" aria-hidden="true"></i><span class="label">Results</span></a></li>
+<li><a href="desktop-settings"><i class="star" aria-hidden="true"></i><span class="label">Settings</span></a></li>
 </ul></div>
-<div class="group"><p class="caption">Dashboard</p><ul>
-<li><a href="dashboard-overview">Overview</a></li>
-<li><a href="dashboard-classes" aria-current="page">Classes</a></li>
-<li><a href="dashboard-table">Table</a></li>
-<li><a href="dashboard-run">Run</a></li>
+<div class="group"><p>Dashboard</p><ul>
+<li><a href="dashboard-overview"><i class="star" aria-hidden="true"></i><span class="label">Overview</span></a></li>
+<li><a href="dashboard-classes" aria-current="page"><i class="star" aria-hidden="true"></i><span class="label">Classes</span></a></li>
+<li><a href="dashboard-table"><i class="star" aria-hidden="true"></i><span class="label">Table</span></a></li>
+<li><a href="dashboard-run"><i class="star" aria-hidden="true"></i><span class="label">Run</span></a></li>
 </ul></div>
-<div class="group"><p class="caption">输出文件</p><ul>
-<li><a href="result-csv">result.csv</a></li>
-<li><a href="files">其它文件</a></li>
+<div class="group"><p>输出文件</p><ul>
+<li><a href="result-csv"><i class="star" aria-hidden="true"></i><span class="label">result.csv</span></a></li>
+<li><a href="files"><i class="star" aria-hidden="true"></i><span class="label">其它文件</span></a></li>
 </ul></div>
-<div class="group"><p class="caption">参考</p><ul>
-<li><a href="codes">结果代码</a></li>
-<li><a href="parameters">参数</a></li>
-<li><a href="cli">命令行</a></li>
-<li><a href="classes">脂质类别</a></li>
-<li><a href="method">方法与基准</a></li>
-<li><a href="faq">常见问题</a></li>
-<li><a href="changelog">更新日志</a></li>
-<li><a href="cite">引用与许可</a></li>
-<li><a href="contact">反馈与联系</a></li>
+<div class="group"><p>参考</p><ul>
+<li><a href="codes"><i class="star" aria-hidden="true"></i><span class="label">结果代码</span></a></li>
+<li><a href="parameters"><i class="star" aria-hidden="true"></i><span class="label">参数</span></a></li>
+<li><a href="cli"><i class="star" aria-hidden="true"></i><span class="label">命令行</span></a></li>
+<li><a href="classes"><i class="star" aria-hidden="true"></i><span class="label">脂质类别</span></a></li>
+<li><a href="method"><i class="star" aria-hidden="true"></i><span class="label">方法与基准</span></a></li>
+<li><a href="faq"><i class="star" aria-hidden="true"></i><span class="label">常见问题</span></a></li>
+<li><a href="changelog"><i class="star" aria-hidden="true"></i><span class="label">更新日志</span></a></li>
+<li><a href="cite"><i class="star" aria-hidden="true"></i><span class="label">引用与许可</span></a></li>
+<li><a href="contact"><i class="star" aria-hidden="true"></i><span class="label">反馈与联系</span></a></li>
 </ul></div>
+      </div>
+      <p class="no-match" id="no-match" hidden>没有匹配的页面</p>
     </nav>
 
     <main id="content">
       <article>
-        <p class="caption kicker">Dashboard</p>
-        <h1>Classes</h1>
-<h2 id="类别列表">类别列表</h2>
-<p class="todo">待补充</p>
-<h2 id="rt-碳数趋势">RT × 碳数趋势</h2>
-<p class="todo">待补充</p>
-<h2 id="kendrick-质量亏损">Kendrick 质量亏损</h2>
-<p class="todo">待补充</p>
-<h2 id="可能的假阳性与假阴性">可能的假阳性与假阴性</h2>
-<p class="todo">待补充</p>
+        <header class="page-head">
+          <p class="kicker"><i class="star" aria-hidden="true"></i>Dashboard</p>
+          <h1>Classes</h1>
+        </header>
+<h2 id="类别列表">类别列表<a class="anchor" href="#类别列表" title="链接到本节">#</a></h2>
+<div class="todo" role="note">待补充</div>
+<h2 id="rt-碳数趋势">RT × 碳数趋势<a class="anchor" href="#rt-碳数趋势" title="链接到本节">#</a></h2>
+<div class="todo" role="note">待补充</div>
+<h2 id="kendrick-质量亏损">Kendrick 质量亏损<a class="anchor" href="#kendrick-质量亏损" title="链接到本节">#</a></h2>
+<div class="todo" role="note">待补充</div>
+<h2 id="可能的假阳性与假阴性">可能的假阳性与假阴性<a class="anchor" href="#可能的假阳性与假阴性" title="链接到本节">#</a></h2>
+<div class="todo" role="note">待补充</div>
       </article>
-      <nav class="pager" aria-label="上一页和下一页"><a class="prev" href="dashboard-overview"><span class="caption">上一页</span><b>Overview</b></a><a class="next" href="dashboard-table"><span class="caption">下一页</span><b>Table</b></a></nav>
+      <nav class="pager" aria-label="上一页和下一页"><a class="prev" href="dashboard-overview" rel="prev"><span>上一页</span><b>Overview</b></a><a class="next" href="dashboard-table" rel="next"><span>下一页</span><b>Table</b></a></nav>
     </main>
 
-    <aside class="toc" aria-label="本页内容"><p class="caption">本页内容</p><ul><li><a href="#类别列表">类别列表</a></li><li><a href="#rt-碳数趋势">RT × 碳数趋势</a></li><li><a href="#kendrick-质量亏损">Kendrick 质量亏损</a></li><li><a href="#可能的假阳性与假阴性">可能的假阳性与假阴性</a></li></ul></aside>
+    <aside class="toc" aria-label="本页内容"><p>本页内容</p><ol><li><a href="#类别列表">类别列表</a></li><li><a href="#rt-碳数趋势">RT × 碳数趋势</a></li><li><a href="#kendrick-质量亏损">Kendrick 质量亏损</a></li><li><a href="#可能的假阳性与假阴性">可能的假阳性与假阴性</a></li></ol></aside>
   </div>
 
   <script src="assets/docs.js"></script>
