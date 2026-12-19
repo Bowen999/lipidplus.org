@@ -3,425 +3,263 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LIPID+</title>
-  <meta name="description" content="LIPID+ — Under Construction">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#121418" media="(prefers-color-scheme: dark)">
+  <title>LIPID+ — Compositional MS/MS Lipid Annotation</title>
+  <meta name="description" content="LIPID+ is available as a native desktop app and terminal CLI for untargeted MS/MS lipidome annotation with compositional decoding and calibrated sample-level FDR control.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#121418">
   <meta property="og:title" content="LIPID+">
-  <meta property="og:description" content="Under Construction">
+  <meta property="og:description" content="Compositional MS/MS lipid annotation on Desktop and Terminal with calibrated sample-level FDR control.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://lipidplus.org/">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preload" as="image" href="assets/backdrop-desktop.webp">
+  <link rel="preload" as="image" href="assets/showcase-desktop.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #F7F9FC;
-      --c-blue: #296BD6;
-      --c-teal: #0A84AB;
-      --c-ink: #0F2348;
-      --caption: rgba(15, 35, 72, 0.52);
-      --link: rgba(15, 35, 72, 0.58);
-      --link-hover: #0F2348;
-      --link-hover-bg: rgba(15, 35, 72, 0.05);
-      --link-line: rgba(15, 35, 72, 0.16);
-      --rail: rgba(15, 35, 72, 0.065);
-      --tick: rgba(15, 35, 72, 0.18);
-      --aura-a: rgba(41, 107, 214, 0.068);
-      --aura-b: rgba(10, 132, 171, 0.058);
-      --mark-shadow: drop-shadow(0 18px 36px rgba(15, 35, 72, 0.085));
-      --grain-opacity: 0.022;
-      --mark: clamp(192px, min(68vw, 44vh), 348px);
-      --stage-y: calc(50% - clamp(28px, 4.8vh, 46px));
-      --star-y: calc(var(--stage-y) + var(--mark) * 0.044715);
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #121418;
-        --c-blue: #6FA8F2;
-        --c-teal: #4FC7E3;
-        --c-ink: #EAF5FD;
-        --caption: rgba(232, 234, 240, 0.52);
-        --link: rgba(232, 234, 240, 0.62);
-        --link-hover: #E8EAF0;
-        --link-hover-bg: rgba(255, 255, 255, 0.06);
-        --link-line: rgba(232, 234, 240, 0.18);
-        --rail: rgba(232, 234, 240, 0.06);
-        --tick: rgba(232, 234, 240, 0.18);
-        --aura-a: rgba(111, 168, 242, 0.09);
-        --aura-b: rgba(79, 199, 227, 0.075);
-        --mark-shadow: drop-shadow(0 20px 44px rgba(0, 0, 0, 0.52));
-        --grain-opacity: 0.032;
-      }
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html, body {
-      height: 100%;
-    }
-
-    body {
-      min-height: 100svh;
-      background-color: var(--bg);
-      color: var(--c-ink);
-      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      overflow: hidden;
-      position: relative;
-    }
-
-    /* Atmospheric dual-tone field centered on the polar star origin */
-    .field {
-      position: fixed;
-      inset: -40px;
-      pointer-events: none;
-      z-index: 0;
-      background:
-        radial-gradient(ellipse 32% 56% at 50% var(--star-y), var(--aura-a), transparent 72%),
-        radial-gradient(ellipse 56% 30% at 50% var(--star-y), var(--aura-b), transparent 72%);
-      opacity: 0;
-      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: transform;
-      animation: fadeIn 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.05s forwards;
-    }
-
-    /* Fine archival paper grain */
-    .grain {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      opacity: var(--grain-opacity);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-
-    /* Cardinal compass axes and registration ticks locked to the polar star center (512, 557.788) */
-    .rails {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 2;
-      opacity: 0;
-      animation: fadeIn 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards;
-    }
-
-    .rail,
-    .tick {
-      position: absolute;
-    }
-
-    .rail-l,
-    .rail-r {
-      top: var(--star-y);
-      height: 1px;
-      transform: translateY(-0.5px);
-    }
-
-    .rail-l {
-      left: 0;
-      right: calc(50% + var(--mark) * 0.322266 + 34px);
-      background: linear-gradient(90deg, transparent 0%, var(--rail) 68%, var(--rail) 100%);
-    }
-
-    .rail-r {
-      left: calc(50% + var(--mark) * 0.322266 + 34px);
-      right: 0;
-      background: linear-gradient(90deg, var(--rail) 0%, var(--rail) 32%, transparent 100%);
-    }
-
-    .rail-t {
-      left: 50%;
-      top: 0;
-      bottom: calc(100% - var(--stage-y) + var(--mark) * 0.367 + 34px);
-      width: 1px;
-      transform: translateX(-0.5px);
-      background: linear-gradient(180deg, transparent 0%, var(--rail) 65%, var(--rail) 100%);
-    }
-
-    .tick {
-      background: var(--tick);
-    }
-
-    .tick-t,
-    .tick-b {
-      left: 50%;
-      width: 1px;
-      height: 10px;
-      transform: translateX(-0.5px);
-    }
-
-    .tick-t { top: calc(var(--stage-y) - var(--mark) * 0.367 - 24px); }
-    .tick-b { top: calc(var(--stage-y) + var(--mark) * 0.367 + 14px); }
-
-    .tick-l,
-    .tick-r {
-      top: var(--star-y);
-      height: 1px;
-      width: 10px;
-      transform: translateY(-0.5px);
-    }
-
-    .tick-l { left: calc(50% - var(--mark) * 0.322266 - 24px); }
-    .tick-r { left: calc(50% + var(--mark) * 0.322266 + 14px); }
-
-    /* Main stage */
-    main {
-      position: relative;
-      z-index: 3;
-      width: 100%;
-      height: 100svh;
-    }
-
-    .mark-stage {
-      position: absolute;
-      top: var(--stage-y);
-      left: 50%;
-      width: var(--mark);
-      height: var(--mark);
-      transform: translate(-50%, -50%);
-    }
-
-    .mark-svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-      filter: var(--mark-shadow);
-    }
-
-    /* Official LIPID+ v1.1 brand tokens */
-    .star-base   { fill: var(--c-blue); }
-    .star-facet  { fill: var(--c-teal); }
-    .crown-dot   { fill: var(--c-teal); }
-    .crown-lipid { fill: var(--c-ink); }
-    .crown-plus  { fill: var(--c-teal); }
-
-    /* Choreographed radial reveal from the star center (0, 0 inside translate(512 557.788)) */
-    .star-anim {
-      opacity: 0;
-      transform: scale(0.88);
-      animation: starIn 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
-    }
-
-    .star-facet {
-      opacity: 0;
-      animation: fadeIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.24s forwards;
-    }
-
-    .crown-anim {
-      opacity: 0;
-      transform: scale(0.96);
-      animation: crownIn 0.82s cubic-bezier(0.16, 1, 0.3, 1) 0.28s forwards;
-    }
-
-    /* Quiet typographic status and low-profile documentation entry */
-    .meta {
-      position: absolute;
-      left: 50%;
-      top: calc(var(--stage-y) + var(--mark) * 0.367 + clamp(36px, 4.6vh, 46px));
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: clamp(14px, 2.2vh, 20px);
-    }
-
-    .status {
-      font-size: clamp(0.68rem, 1.05vw, 0.76rem);
-      font-weight: 500;
-      letter-spacing: 0.30em;
-      text-indent: 0.30em;
-      text-transform: uppercase;
-      color: var(--caption);
-      white-space: nowrap;
-      user-select: none;
-      opacity: 0;
-      animation:
-        riseIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.56s forwards,
-        breathe 4.8s ease-in-out 1.7s infinite;
-    }
-
-    .docs-entry {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: clamp(0.76rem, 1.05vw, 0.82rem);
-      font-weight: 400;
-      letter-spacing: 0.04em;
-      color: var(--link);
-      text-decoration: none;
-      white-space: nowrap;
-      opacity: 0;
-      animation: riseIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.70s forwards;
-      transition: color 0.18s ease, background-color 0.18s ease;
-    }
-
-    .docs-entry span:first-child {
-      border-bottom: 1px solid var(--link-line);
-      padding-bottom: 1px;
-      transition: border-color 0.18s ease;
-    }
-
-    .docs-entry .arrow {
-      display: inline-block;
-      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .docs-entry:hover {
-      color: var(--link-hover);
-      background-color: var(--link-hover-bg);
-    }
-
-    .docs-entry:hover span:first-child {
-      border-bottom-color: transparent;
-    }
-
-    .docs-entry:hover .arrow {
-      transform: translateX(3px);
-    }
-
-    .docs-entry:focus-visible {
-      outline: 2px solid var(--c-blue);
-      outline-offset: 3px;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to   { opacity: 1; }
-    }
-
-    @keyframes starIn {
-      from {
-        opacity: 0;
-        transform: scale(0.88);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
-    }
-
-    @keyframes crownIn {
-      from {
-        opacity: 0;
-        transform: scale(0.96);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
-    }
-
-    @keyframes riseIn {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes breathe {
-      0%, 100% { opacity: 1; }
-      50%      { opacity: 0.72; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .field, .rails, .star-anim, .star-facet, .crown-anim, .status, .docs-entry {
-        animation: none;
-        opacity: 1;
-        transform: none;
-      }
-      .docs-entry, .docs-entry .arrow, .docs-entry span:first-child {
-        transition: none;
-      }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/home.css">
 </head>
 <body>
-  <div class="field" id="field" aria-hidden="true"></div>
-  <div class="grain" aria-hidden="true"></div>
-  <div class="rails" aria-hidden="true">
-    <span class="rail rail-l"></span>
-    <span class="rail rail-r"></span>
-    <span class="rail rail-t"></span>
-    <span class="tick tick-t"></span>
-    <span class="tick tick-b"></span>
-    <span class="tick tick-l"></span>
-    <span class="tick tick-r"></span>
-  </div>
-
-  <main>
-    <div class="mark-stage">
-      <svg class="mark-svg" id="mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="LIPID+">
-        <title>LIPID+</title>
-        <g transform="translate(512 557.788)">
-          <g class="star-anim">
-            <path class="star-base" fill-rule="evenodd" d="M0 -330C23.1 -211.2 46.2 -140.25 93.225 -93.225C140.25 -46.2 211.2 -23.1 330 0C211.2 23.1 140.25 46.2 93.225 93.225C46.2 140.25 23.1 211.2 0 330C-23.1 211.2 -46.2 140.25 -93.225 93.225C-140.25 46.2 -211.2 23.1 -330 0C-211.2 -23.1 -140.25 -46.2 -93.225 -93.225C-46.2 -140.25 -23.1 -211.2 0 -330ZM-14.52 -66L-14.52 -14.52L-66 -14.52L-66 14.52L-14.52 14.52L-14.52 66L14.52 66L14.52 14.52L66 14.52L66 -14.52L14.52 -14.52L14.52 -66Z"/>
-            <path class="star-facet" d="M93.225 -93.225C140.25 -46.2 211.2 -23.1 330 0Q198 15.84 66 0L66 -14.52L14.52 -14.52Q58.595 -49.15 93.225 -93.225Z"/>
-            <path class="star-facet" d="M93.225 93.225C46.2 140.25 23.1 211.2 0 330Q-15.84 198 0 66L14.52 66L14.52 14.52Q49.15 58.595 93.225 93.225Z"/>
-            <path class="star-facet" d="M-93.225 93.225C-140.25 46.2 -211.2 23.1 -330 0Q-198 -15.84 -66 0L-66 14.52L-14.52 14.52Q-58.595 49.15 -93.225 93.225Z"/>
-            <path class="star-facet" d="M-93.225 -93.225C-46.2 -140.25 -23.1 -211.2 0 -330Q15.84 -198 0 -66L-14.52 -66L-14.52 -14.52Q-49.15 -58.595 -93.225 -93.225Z"/>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="./" aria-label="LIPID+ Home">
+        <svg class="brand-star" viewBox="0 0 32 32" aria-hidden="true">
+          <g transform="translate(16 16)">
+            <path fill="#6FA8F2" fill-rule="evenodd" d="M0 -15C1.35 -10.05 2.625 -6.975 4.8 -4.8C6.975 -2.625 10.05 -1.35 15 0C10.05 1.35 6.975 2.625 4.8 4.8C2.625 6.975 1.35 10.05 0 15C-1.35 10.05 -2.625 6.975 -4.8 4.8C-6.975 2.625 -10.05 1.35 -15 0C-10.05 -1.35 -6.975 -2.625 -4.8 -4.8C-2.625 -6.975 -1.35 -10.05 0 -15ZM-0.99 -3.75L-0.99 -0.99L-3.75 -0.99L-3.75 0.99L-0.99 0.99L-0.99 3.75L0.99 3.75L0.99 0.99L3.75 0.99L3.75 -0.99L0.99 -0.99L0.99 -3.75Z"/>
+            <path fill="#4FC7E3" d="M4.8 -4.8C6.975 -2.625 10.05 -1.35 15 0Q9.375 0.619 3.75 0L3.75 -0.99L0.99 -0.99Q3.105 -2.685 4.8 -4.8Z"/>
+            <path fill="#4FC7E3" d="M4.8 4.8C2.625 6.975 1.35 10.05 0 15Q-0.619 9.375 0 3.75L0.99 3.75L0.99 0.99Q2.685 3.105 4.8 4.8Z"/>
+            <path fill="#4FC7E3" d="M-4.8 4.8C-6.975 2.625 -10.05 1.35 -15 0Q-9.375 -0.619 -3.75 0L-3.75 0.99L-0.99 0.99Q-3.105 2.685 -4.8 4.8Z"/>
+            <path fill="#4FC7E3" d="M-4.8 -4.8C-2.625 -6.975 -1.35 -10.05 0 -15Q0.619 -9.375 0 -3.75L-0.99 -3.75L-0.99 -0.99Q-2.685 -3.105 -4.8 -4.8Z"/>
           </g>
-          <g class="crown-anim">
-            <g transform="translate(-512 -557.788)">
-              <path class="crown-dot" d="M512 158.092L522.296 168.388L512 178.684L501.704 168.388Z"/>
-              <path class="crown-lipid" d="M130.566 376.762L135.238 368.169L183.866 394.609L201.326 362.498L209.231 366.796L187.1 407.501Z"/>
-              <path class="crown-lipid" d="M187.463 288.668L193.793 281.212L242.848 322.86L236.518 330.316Z"/>
-              <path class="crown-lipid" fill-rule="evenodd" d="M235.511 238.504L264.651 216.227A14.801 14.801 -37.397 0 1 285.398 218.996L290.088 225.131A14.801 14.801 -37.397 0 1 287.319 245.878L265.95 262.214L282.364 283.686L274.594 289.626ZM248.747 239.712L260.485 255.065L281.854 238.729A5.019 5.802 -37.397 0 0 282.318 231.071L277.628 224.937A5.019 5.802 -37.397 0 0 270.116 223.376Z"/>
-              <path class="crown-lipid" d="M328.564 178.182L337.42 174.028L364.744 232.289L355.888 236.442Z"/>
-              <path class="crown-lipid" fill-rule="evenodd" d="M393.235 152.342L425.894 145.059A21.879 21.879 -12.571 0 1 452.011 161.651L456.493 181.75A21.879 21.879 -12.571 0 1 439.9 207.866L407.241 215.149ZM404.74 158.996L414.829 204.238L437.942 199.083A12.098 12.88 -12.571 0 0 446.946 183.879L442.464 163.78A12.098 12.88 -12.571 0 0 427.853 153.842Z"/>
-              <path class="crown-plus" fill-rule="evenodd" d="M576.567 140.392L612.406 148.198A14.801 14.801 12.287 0 1 623.718 165.809L622.075 173.354A14.801 14.801 12.287 0 1 604.463 184.666L578.181 178.941L572.429 205.349L562.872 203.268ZM584.209 151.266L580.096 170.149L606.378 175.873A5.019 5.802 12.287 0 0 612.517 171.273L614.161 163.727A5.019 5.802 12.287 0 0 610.491 156.99Z"/>
-              <path class="crown-plus" d="M692.108 175.919L700.712 180.571L674.389 229.262L706.542 246.645L702.263 254.561L661.505 232.527Z"/>
-              <path class="crown-plus" d="M787.708 237.724L794.696 244.569L763.173 276.746A9.524 10.306 44.41 0 0 762.764 290.773L773.797 301.581A9.524 10.306 44.41 0 0 787.812 300.883L819.335 268.706L826.322 275.55L794.8 307.728A19.305 19.305 44.41 0 1 767.5 308.009L756.467 297.201A19.305 19.305 44.41 0 1 756.186 269.902Z"/>
-              <path class="crown-plus" d="M879.922 384.014L881.613 383.084A13.916 13.524 61.182 0 0 886.755 364.372L876.743 346.176A15.508 15.117 61.182 0 0 856.023 339.875L850.944 342.669A15.508 15.117 61.182 0 0 845.175 363.543L853.953 379.499A6.692 7.084 61.182 0 1 850.973 388.777L846.458 391.261A6.692 7.084 61.182 0 1 837.025 388.812L827.875 372.18A4.955 5.346 61.182 0 1 830.171 365.262L831.862 364.331L827.147 355.761L825.456 356.692A14.736 14.345 61.182 0 0 819.991 376.518L829.141 393.15A16.474 16.082 61.182 0 0 851.172 399.831L855.687 397.347A16.474 16.082 61.182 0 0 861.837 375.161L853.059 359.206A5.727 6.118 61.182 0 1 855.659 351.239L860.738 348.445A5.727 6.118 61.182 0 1 868.859 350.513L878.87 368.71A4.134 4.526 61.182 0 1 876.898 374.514L875.207 375.445Z"/>
-            </g>
-          </g>
-        </g>
-      </svg>
-    </div>
-
-    <div class="meta">
-      <p class="status">Under Construction</p>
-      <a class="docs-entry" href="docs/">
-        <span>Documentation</span>
-        <span class="arrow" aria-hidden="true">→</span>
+        </svg>
+        <span class="brand-word">LIPID<span class="plus">+</span></span>
       </a>
+
+      <nav class="nav-right" aria-label="Primary">
+        <a class="nav-link" href="docs/">Docs</a>
+        <a class="nav-link hide-sm" href="#showcase" data-jump-cli>CLI</a>
+        <a class="nav-link hide-sm" href="https://github.com/Bowen999/LIPID-PLUS" target="_blank" rel="noopener">GitHub</a>
+        <a class="nav-cta" href="https://github.com/Bowen999/LIPID-PLUS/releases/latest/download/LIPID+-0.8.12-arm64.dmg">Download</a>
+      </nav>
     </div>
+  </header>
+
+  <main class="page">
+    <div class="announce-wrap">
+      <div class="announce">
+        <span>LIPID+ v0.8.12 is here — compositional MS/MS decoding, native RPLC &amp; HILIC support, and calibrated sample-level FDR</span>
+        <a class="announce-link" href="docs/overview">Learn more</a>
+      </div>
+    </div>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 class="hero-title" id="hero-title">LIPID+</h1>
+      <p class="hero-sub">
+        Available on desktop and terminal — decode untargeted MS/MS lipidomes across canonical, oxidized, and non-mammal classes with deconvolved chimeras and calibrated FDR control.
+      </p>
+
+      <div class="cta-row">
+        <div class="split-wrap">
+          <div class="split-btn">
+            <a class="split-main" href="https://github.com/Bowen999/LIPID-PLUS/releases/latest/download/LIPID+-0.8.12-arm64.dmg">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 2.5v8M4.75 7.5 8 10.75l3.25-3.25M2.75 12.75h10.5"/>
+              </svg>
+              <span>Download for macOS</span>
+            </a>
+            <button type="button" class="split-toggle" data-menu-toggle aria-haspopup="menu" aria-expanded="false" aria-label="Choose download platform">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4.25 6.25 8 10l3.75-3.75"/>
+              </svg>
+            </button>
+          </div>
+          <div class="dl-menu" role="menu" hidden>
+            <a class="dl-item" role="menuitem" href="https://github.com/Bowen999/LIPID-PLUS/releases/latest/download/LIPID+-0.8.12-arm64.dmg">
+              <span>macOS (Apple Silicon)</span>
+              <span class="dl-tag">.dmg</span>
+            </a>
+            <button type="button" class="dl-item disabled" role="menuitem" aria-disabled="true">
+              <span>macOS (Intel)</span>
+              <span class="dl-tag">Coming soon</span>
+            </button>
+            <button type="button" class="dl-item disabled" role="menuitem" aria-disabled="true">
+              <span>Windows (64-bit)</span>
+              <span class="dl-tag">Coming soon</span>
+            </button>
+            <button type="button" class="dl-item disabled" role="menuitem" aria-disabled="true">
+              <span>Linux (AppImage)</span>
+              <span class="dl-tag">Coming soon</span>
+            </button>
+            <div class="dl-sep" role="separator"></div>
+            <button type="button" class="dl-item" role="menuitem" data-jump-cli>
+              <span>Install Terminal CLI</span>
+              <span class="dl-tag">macOS / Linux</span>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" class="btn-secondary" data-jump-cli>Install CLI</button>
+      </div>
+    </section>
+
+    <section class="showcase" id="showcase" aria-labelledby="showcase-title">
+      <h2 class="showcase-title" id="showcase-title">One engine, annotate anywhere</h2>
+
+      <div class="tab-track" role="tablist" aria-label="Interface preview">
+        <button type="button" class="tab-btn" role="tab" id="tab-desktop" data-tab="desktop" aria-selected="true" aria-controls="panel-desktop" tabindex="0">Desktop</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-terminal" data-tab="terminal" aria-selected="false" aria-controls="panel-terminal" tabindex="-1">Terminal</button>
+      </div>
+
+      <div class="stage-frame" id="stage-frame" data-mode="desktop">
+        <!-- DESKTOP STATIC SCREENSHOT -->
+        <div class="stage-panel" id="panel-desktop" role="tabpanel" aria-labelledby="tab-desktop" data-panel="desktop">
+          <div class="mac-win win-desktop">
+            <div class="mac-bar">
+              <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="mac-title">In_house_serum_POS.mdalign</div>
+              <div class="mac-actions">
+                <span class="mac-pill">FDR <b>10%</b></span>
+                <span class="mac-pill">v0.8.12</span>
+              </div>
+            </div>
+            <img
+              class="shot-img"
+              src="assets/showcase-desktop.webp"
+              width="1920"
+              height="1141"
+              alt="LIPID+ Desktop dashboard showing 3,368 named lipids across 62,435 features, Feature TIC chromatogram, Detection histograms, and 10,889-spectrum UMAP embedding"
+              decoding="async"
+            >
+          </div>
+        </div>
+
+        <!-- TERMINAL STATIC SCREENSHOT -->
+        <div class="stage-panel" id="panel-terminal" role="tabpanel" aria-labelledby="tab-terminal" data-panel="terminal" hidden>
+          <div class="mac-win win-terminal">
+            <div class="mac-bar">
+              <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="mac-title">lipid_plus — zsh</div>
+              <div class="mac-actions"></div>
+            </div>
+            <img
+              class="shot-img"
+              src="assets/showcase-terminal.webp"
+              width="1920"
+              height="1143"
+              alt="LIPID+ Terminal CLI showing polar star banner, four-stage pipeline execution, progress indicator, and annotate summary panel"
+              loading="lazy"
+              decoding="async"
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM ACTIONS: DESKTOP -->
+      <div class="stage-actions" data-actions="desktop">
+        <div class="split-wrap">
+          <div class="split-btn">
+            <a class="split-main" href="https://github.com/Bowen999/LIPID-PLUS/releases/latest/download/LIPID+-0.8.12-arm64.dmg">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 2.5v8M4.75 7.5 8 10.75l3.25-3.25M2.75 12.75h10.5"/>
+              </svg>
+              <span>Download for macOS</span>
+            </a>
+            <button type="button" class="split-toggle" data-menu-toggle aria-haspopup="menu" aria-expanded="false" aria-label="Choose download platform">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4.25 6.25 8 10l3.75-3.75"/>
+              </svg>
+            </button>
+          </div>
+          <div class="dl-menu up" role="menu" hidden>
+            <a class="dl-item" role="menuitem" href="https://github.com/Bowen999/LIPID-PLUS/releases/latest/download/LIPID+-0.8.12-arm64.dmg">
+              <span>macOS (Apple Silicon)</span>
+              <span class="dl-tag">.dmg</span>
+            </a>
+            <button type="button" class="dl-item disabled" role="menuitem" aria-disabled="true">
+              <span>macOS (Intel)</span>
+              <span class="dl-tag">Coming soon</span>
+            </button>
+            <button type="button" class="dl-item disabled" role="menuitem" aria-disabled="true">
+              <span>Windows (64-bit)</span>
+              <span class="dl-tag">Coming soon</span>
+            </button>
+            <button type="button" class="dl-item disabled" role="menuitem" aria-disabled="true">
+              <span>Linux (AppImage)</span>
+              <span class="dl-tag">Coming soon</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM ACTIONS: TERMINAL -->
+      <div class="stage-actions" data-actions="terminal" hidden>
+        <div class="cli-pill">
+          <div class="cli-os-wrap">
+            <button type="button" class="cli-os-btn" data-menu-toggle aria-haspopup="menu" aria-expanded="false">
+              <span id="cli-os-label">macOS / Linux</span>
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4.25 6.25 8 10l3.75-3.75"/>
+              </svg>
+            </button>
+            <div class="dl-menu up" role="menu" hidden>
+              <button type="button" class="dl-item" role="menuitem" data-cli-mode="unix">
+                <span>macOS / Linux</span>
+                <span class="dl-tag">curl</span>
+              </button>
+              <button type="button" class="dl-item" role="menuitem" data-cli-mode="source">
+                <span>From Source</span>
+                <span class="dl-tag">git</span>
+              </button>
+              <button type="button" class="dl-item disabled" role="menuitem" aria-disabled="true">
+                <span>Windows</span>
+                <span class="dl-tag">Coming soon</span>
+              </button>
+            </div>
+          </div>
+
+          <code class="cli-code" id="cli-code">curl -fsSL https://github.com/Bowen999/LIPID-PLUS/releases/latest/download/install.sh | bash</code>
+
+          <button type="button" class="cli-copy" id="cli-copy" aria-label="Copy install command" title="Copy command">
+            <svg class="icon-copy" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5.5" y="5.5" width="8" height="8" rx="1.6"/>
+              <path d="M10.5 5.5V3.9A1.4 1.4 0 0 0 9.1 2.5H3.9A1.4 1.4 0 0 0 2.5 3.9v5.2a1.4 1.4 0 0 0 1.4 1.4h1.6"/>
+            </svg>
+            <svg class="icon-check" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+              <path d="M3.2 8.4 6.5 11.7 12.8 4.8"/>
+            </svg>
+          </button>
+        </div>
+
+        <a class="btn-secondary" href="docs/cli">Read the Docs</a>
+      </div>
+    </section>
   </main>
 
-  <script>
-    (function () {
-      const field = document.getElementById("field");
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-      if (!field || reduced.matches) return;
-      let raf = 0;
-      let tx = 0;
-      let ty = 0;
-      window.addEventListener("pointermove", function (e) {
-        if (e.pointerType !== "mouse") return;
-        tx = ((e.clientX / window.innerWidth) - 0.5) * 28;
-        ty = ((e.clientY / window.innerHeight) - 0.5) * 28;
-        if (!raf) {
-          raf = requestAnimationFrame(function () {
-            field.style.transform = "translate3d(" + tx.toFixed(2) + "px, " + ty.toFixed(2) + "px, 0)";
-            raf = 0;
-          });
-        }
-      }, { passive: true });
-    })();
-  </script>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <g transform="translate(16 16)">
+            <path fill="#6FA8F2" fill-rule="evenodd" d="M0 -15C1.35 -10.05 2.625 -6.975 4.8 -4.8C6.975 -2.625 10.05 -1.35 15 0C10.05 1.35 6.975 2.625 4.8 4.8C2.625 6.975 1.35 10.05 0 15C-1.35 10.05 -2.625 6.975 -4.8 4.8C-6.975 2.625 -10.05 1.35 -15 0C-10.05 -1.35 -6.975 -2.625 -4.8 -4.8C-2.625 -6.975 -1.35 -10.05 0 -15ZM-0.99 -3.75L-0.99 -0.99L-3.75 -0.99L-3.75 0.99L-0.99 0.99L-0.99 3.75L0.99 3.75L0.99 0.99L3.75 0.99L3.75 -0.99L0.99 -0.99L0.99 -3.75Z"/>
+            <path fill="#4FC7E3" d="M4.8 -4.8C6.975 -2.625 10.05 -1.35 15 0Q9.375 0.619 3.75 0L3.75 -0.99L0.99 -0.99Q3.105 -2.685 4.8 -4.8Z"/>
+            <path fill="#4FC7E3" d="M4.8 4.8C2.625 6.975 1.35 10.05 0 15Q-0.619 9.375 0 3.75L0.99 3.75L0.99 0.99Q2.685 3.105 4.8 4.8Z"/>
+            <path fill="#4FC7E3" d="M-4.8 4.8C-6.975 2.625 -10.05 1.35 -15 0Q-9.375 -0.619 -3.75 0L-3.75 0.99L-0.99 0.99Q-3.105 2.685 -4.8 4.8Z"/>
+            <path fill="#4FC7E3" d="M-4.8 -4.8C-2.625 -6.975 -1.35 -10.05 0 -15Q0.619 -9.375 0 -3.75L-0.99 -3.75L-0.99 -0.99Q-2.685 -3.105 -4.8 -4.8Z"/>
+          </g>
+        </svg>
+        <span>LIPID+ · Untargeted MS/MS lipidomics annotation</span>
+      </div>
+      <div class="footer-links">
+        <a href="docs/">Docs</a>
+        <a href="docs/install">Install</a>
+        <a href="docs/cite">Cite</a>
+        <a href="https://github.com/Bowen999/LIPID-PLUS" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/home.js"></script>
 </body>
 </html>
