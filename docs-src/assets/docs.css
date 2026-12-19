@@ -1,0 +1,118 @@
+/* LIPID+ docs.  Same palette and type as the landing page (index.html): the three colours of the mark on a pale
+   ground, Inter, hairline rules.  Spacing 4 / 8 / 16 / 24 / 48.  Type 12 / 14 / 15 / 20 / 32. */
+:root {
+  --bg: #F7F9FC;
+  --surface: #FFFFFF;
+  --c-blue: #296BD6;
+  --c-teal: #0A84AB;
+  --c-core: #0F2348;
+  --text: rgba(15, 35, 72, 0.86);
+  --caption: rgba(15, 35, 72, 0.66);
+  --teal-text: #08708F;
+  --rail: rgba(15, 35, 72, 0.08);
+  --tick: rgba(15, 35, 72, 0.16);
+  --tint: rgba(41, 107, 214, 0.07);
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --top: 56px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0F2348;
+    --surface: #152B55;
+    --c-blue: #6FA8F2;
+    --c-teal: #4FC7E3;
+    --c-core: #EAF5FD;
+    --text: rgba(234, 245, 253, 0.86);
+    --caption: rgba(234, 245, 253, 0.66);
+    --teal-text: #4FC7E3;
+    --rail: rgba(234, 245, 253, 0.09);
+    --tick: rgba(234, 245, 253, 0.18);
+    --tint: rgba(111, 168, 242, 0.12);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: calc(var(--top) + 24px); }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.75 var(--sans); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+a { color: var(--c-blue); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--c-blue); outline-offset: 2px; border-radius: 4px; }
+.caption { margin: 0; font-size: 12px; line-height: 1.5; font-weight: 500; letter-spacing: 0.08em; color: var(--caption); }
+.grow { flex: 1; }
+.skip { position: absolute; left: -999px; top: 8px; padding: 8px 16px; background: var(--surface); border: 1px solid var(--tick); border-radius: 8px; z-index: 20; }
+.skip:focus { left: 16px; }
+
+/* top bar */
+.top {
+  position: sticky; top: 0; z-index: 10; height: var(--top); padding: 0 24px;
+  display: flex; align-items: center; gap: 16px;
+  background: var(--bg); border-bottom: 1px solid var(--rail);
+}
+.brand { display: inline-flex; align-items: center; gap: 8px; color: var(--c-core); font-weight: 500; font-size: 16px; letter-spacing: 0.01em; }
+.brand:hover { text-decoration: none; }
+.brand img { display: block; }
+.tag { padding: 2px 8px; border: 1px solid var(--tick); border-radius: 999px; }
+.home { font-size: 14px; color: var(--caption); }
+.home:hover { color: var(--c-core); text-decoration: none; }
+.menu { display: none; height: 32px; padding: 0 12px; border: 1px solid var(--tick); border-radius: 8px; background: none; color: var(--c-core); font: inherit; font-size: 14px; cursor: pointer; }
+
+/* three columns: sidebar, page, on-this-page */
+.layout { display: grid; grid-template-columns: 264px minmax(0, 1fr) 216px; max-width: 1320px; margin: 0 auto; }
+.sidebar, .toc { position: sticky; top: var(--top); align-self: start; max-height: calc(100vh - var(--top)); overflow-y: auto; padding: 32px 24px 48px; }
+.sidebar { border-right: 1px solid var(--rail); }
+.sidebar .group + .group { margin-top: 24px; }
+.sidebar ul, .toc ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.sidebar a { display: block; padding: 4px 8px; margin: 0 -8px; border-radius: 6px; font-size: 14px; line-height: 1.6; color: var(--text); }
+.sidebar a:hover { background: var(--tint); text-decoration: none; }
+.sidebar a[aria-current="page"] { color: var(--c-blue); font-weight: 500; background: var(--tint); }
+.toc a { display: block; padding: 3px 0; font-size: 13px; line-height: 1.6; color: var(--caption); }
+.toc a:hover, .toc a.on { color: var(--c-core); text-decoration: none; }
+
+main { min-width: 0; padding: 48px 56px 64px; }
+article { max-width: 720px; }
+.kicker { color: var(--teal-text); }
+h1 { margin: 8px 0 0; font-size: 32px; line-height: 1.25; font-weight: 500; letter-spacing: -0.01em; color: var(--c-core); }
+h2 { margin: 48px 0 0; padding-top: 24px; border-top: 1px solid var(--rail); font-size: 20px; line-height: 1.4; font-weight: 500; color: var(--c-core); }
+h3 { margin: 32px 0 0; font-size: 15px; line-height: 1.6; font-weight: 500; color: var(--c-core); }
+p, ul, ol, table, pre, blockquote { margin: 16px 0 0; }
+article ul, article ol { padding-left: 24px; }
+li + li { margin-top: 4px; }
+strong, b { font-weight: 500; color: var(--c-core); }
+.todo { color: var(--caption); font-size: 14px; }
+code { font: 13px/1.6 var(--mono); padding: 1px 6px; border-radius: 4px; background: var(--tint); color: var(--c-core); }
+pre { padding: 16px; border-radius: 8px; background: var(--surface); border: 1px solid var(--rail); overflow-x: auto; }
+pre code { padding: 0; background: none; }
+blockquote { margin-left: 0; padding: 0 0 0 16px; border-left: 2px solid var(--tick); color: var(--caption); }
+img { max-width: 100%; height: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; display: block; overflow-x: auto; }
+th, td { padding: 8px 16px 8px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--rail); }
+th { font-size: 12px; font-weight: 500; letter-spacing: 0.08em; color: var(--caption); white-space: nowrap; }
+
+.pager { max-width: 720px; margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--rail); display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pager a { display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; border: 1px solid var(--rail); border-radius: 8px; color: var(--c-core); }
+.pager a:hover { border-color: var(--tick); text-decoration: none; }
+.pager b { font-weight: 500; }
+.pager .next { text-align: right; }
+
+@media (max-width: 1100px) {
+  .layout { grid-template-columns: 240px minmax(0, 1fr); }
+  .toc { display: none; }
+  main { padding: 40px 40px 56px; }
+}
+@media (max-width: 760px) {
+  .layout { display: block; }
+  .menu { display: inline-block; }
+  .home { display: none; }
+  .sidebar { display: none; position: fixed; inset: var(--top) 0 0 0; z-index: 9; max-height: none; align-self: auto; background: var(--bg); border-right: 0; }
+  .sidebar.open { display: block; }
+  .sidebar a { padding: 10px 8px; }
+  main { padding: 32px 24px 48px; }
+  h1 { font-size: 28px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
