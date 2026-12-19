@@ -1,6 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="LIPID+">
   <title>LIPID+</title>
-  <path d="M13 1.2L19 1.2L19 30.8L13 30.8Z" fill="#296BD6" fill-rule="evenodd"/>
-  <path d="M1.2 13L30.8 13L30.8 19L1.2 19Z" fill="#0A84AB" fill-rule="evenodd"/>
-  <path d="M13 13L19 13L19 19L13 19Z" fill="#0F2348" fill-rule="evenodd"/>
+  <style>
+    .s { fill: #296BD6; }
+    .f { fill: #0A84AB; }
+    @media (prefers-color-scheme: dark) {
+      .s { fill: #6FA8F2; }
+      .f { fill: #4FC7E3; }
+    }
+  </style>
+  <g transform="translate(16 16)">
+    <path class="s" fill="#296BD6" fill-rule="evenodd" d="M0 -15C1.35 -10.05 2.625 -6.975 4.8 -4.8C6.975 -2.625 10.05 -1.35 15 0C10.05 1.35 6.975 2.625 4.8 4.8C2.625 6.975 1.35 10.05 0 15C-1.35 10.05 -2.625 6.975 -4.8 4.8C-6.975 2.625 -10.05 1.35 -15 0C-10.05 -1.35 -6.975 -2.625 -4.8 -4.8C-2.625 -6.975 -1.35 -10.05 0 -15ZM-0.99 -3.75L-0.99 -0.99L-3.75 -0.99L-3.75 0.99L-0.99 0.99L-0.99 3.75L0.99 3.75L0.99 0.99L3.75 0.99L3.75 -0.99L0.99 -0.99L0.99 -3.75Z"/>
+    <path class="f" fill="#0A84AB" d="M4.8 -4.8C6.975 -2.625 10.05 -1.35 15 0Q9.375 0.619 3.75 0L3.75 -0.99L0.99 -0.99Q3.105 -2.685 4.8 -4.8Z"/>
+    <path class="f" fill="#0A84AB" d="M4.8 4.8C2.625 6.975 1.35 10.05 0 15Q-0.619 9.375 0 3.75L0.99 3.75L0.99 0.99Q2.685 3.105 4.8 4.8Z"/>
+    <path class="f" fill="#0A84AB" d="M-4.8 4.8C-6.975 2.625 -10.05 1.35 -15 0Q-9.375 -0.619 -3.75 0L-3.75 0.99L-0.99 0.99Q-3.105 2.685 -4.8 4.8Z"/>
+    <path class="f" fill="#0A84AB" d="M-4.8 -4.8C-2.625 -6.975 -1.35 -10.05 0 -15Q0.619 -9.375 0 -3.75L-0.99 -3.75L-0.99 -0.99Q-2.685 -3.105 -4.8 -4.8Z"/>
+  </g>
 </svg>
