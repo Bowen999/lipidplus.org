@@ -1,6 +1,6 @@
 /* LIPID+ docs.  The layout, type and components of the mzDesk docs (mzDesk web/src/docs/docs.css, theme.css, design.css),
    with the LIPID+ v1.1 brand: the faceted star, science blue #296BD6, sea teal #0A84AB, deep navy #0F2348.
-   Light and dark follow the OS, or the reader's choice (<html data-theme>). */
+   Dark uses the mzDesk neutral greys with the LIPID+ blue. Light and dark follow the OS, or the reader's choice (<html data-theme>). */
 
 /* ---------------------------------------------------------------- tokens */
 :root {
@@ -20,12 +20,12 @@
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --ink: #eaf5fd; --ink-2: #c6d3e6; --muted: #93a3bc; --faint: #6f82a0;
-  --line: #233b66; --line-strong: #314c7c; --line-hover: #46608f;
-  --bg: #0f2348; --canvas: #132a54; --panel: #132a54;
+  --ink: #e8eaf0; --ink-2: #c3c8d2; --muted: #9198a6; --faint: #6c7381;
+  --line: #2a2e37; --line-strong: #3a3f4b; --line-hover: #4c5260;
+  --bg: #121418; --canvas: #181b20; --panel: #181b21;
   --accent: #6fa8f2; --accent-hover: #8dbbf5; --accent-ink: #a9cbf8; --accent-bg: rgba(111, 168, 242, .14); --accent-line: rgba(111, 168, 242, .38);
-  --hover: rgba(255, 255, 255, .06); --topbar-bg: rgba(15, 35, 72, .9); --chip-bg: rgba(0, 0, 0, .25);
-  --selection: rgba(111, 168, 242, .35); --skeleton: #183262;
+  --hover: rgba(255, 255, 255, .06); --topbar-bg: rgba(18, 20, 24, .9); --chip-bg: rgba(0, 0, 0, .25);
+  --selection: rgba(111, 168, 242, .35); --skeleton: #1f2229;
   --alert: #ff7a52; --alert-ink: #ffb199; --alert-bg: rgba(255, 122, 82, .1); --alert-line: rgba(255, 122, 82, .34);
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
   --shadow-pop: 0 14px 36px rgba(0, 0, 0, .5), 0 2px 6px rgba(0, 0, 0, .3);
@@ -34,12 +34,12 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --ink: #eaf5fd; --ink-2: #c6d3e6; --muted: #93a3bc; --faint: #6f82a0;
-    --line: #233b66; --line-strong: #314c7c; --line-hover: #46608f;
-    --bg: #0f2348; --canvas: #132a54; --panel: #132a54;
+    --ink: #e8eaf0; --ink-2: #c3c8d2; --muted: #9198a6; --faint: #6c7381;
+    --line: #2a2e37; --line-strong: #3a3f4b; --line-hover: #4c5260;
+    --bg: #121418; --canvas: #181b20; --panel: #181b21;
     --accent: #6fa8f2; --accent-hover: #8dbbf5; --accent-ink: #a9cbf8; --accent-bg: rgba(111, 168, 242, .14); --accent-line: rgba(111, 168, 242, .38);
-    --hover: rgba(255, 255, 255, .06); --topbar-bg: rgba(15, 35, 72, .9); --chip-bg: rgba(0, 0, 0, .25);
-    --selection: rgba(111, 168, 242, .35); --skeleton: #183262;
+    --hover: rgba(255, 255, 255, .06); --topbar-bg: rgba(18, 20, 24, .9); --chip-bg: rgba(0, 0, 0, .25);
+    --selection: rgba(111, 168, 242, .35); --skeleton: #1f2229;
     --alert: #ff7a52; --alert-ink: #ffb199; --alert-bg: rgba(255, 122, 82, .1); --alert-line: rgba(255, 122, 82, .34);
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
     --shadow-pop: 0 14px 36px rgba(0, 0, 0, .5), 0 2px 6px rgba(0, 0, 0, .3);
@@ -72,9 +72,9 @@ code, pre, kbd { font-family: var(--mono); }
   position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 12px; height: var(--docs-top-h); padding: 0 20px 0 24px;
   background: var(--topbar-bg); border-bottom: 1px solid var(--line); backdrop-filter: saturate(1.4) blur(8px); -webkit-backdrop-filter: saturate(1.4) blur(8px);
 }
-.docs-brand { display: flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; }
+.docs-brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
 .docs-brand:hover { color: var(--ink); }
-.docs-brand .logo { width: 24px; height: 24px; display: block; }
+.docs-brand .logo { width: 30px; height: 30px; display: block; }
 .logo .lg-star { fill: var(--logo-a); }
 .logo .lg-facet { fill: var(--logo-b); }
 .docs-brand-name { font-size: 19px; font-weight: 700; letter-spacing: -.02em; }
