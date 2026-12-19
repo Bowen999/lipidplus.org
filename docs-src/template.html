@@ -5,14 +5,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{title}} — {{site}}</title>
+  <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#F7F9FC" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0F2348" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0B1A37" media="(prefers-color-scheme: dark)">
   <meta property="og:title" content="{{title}} — {{site}}">
   <meta property="og:type" content="article">
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <script>try{var t=localStorage.getItem("lipidplus-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="icon" type="image/svg+xml" href="assets/brand/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/docs.css">
 </head>
 <body data-page="{{slug}}">
@@ -20,24 +22,38 @@
 
   <header class="top">
     <a class="brand" href="../" aria-label="LIPID+ 首页">
-      <img src="../favicon.svg" alt="" width="20" height="20">
-      <span>LIPID+</span>
+      <img class="logo logo-light" src="assets/brand/lockup-light.svg" alt="" width="153" height="34">
+      <img class="logo logo-dark" src="assets/brand/lockup-dark.svg" alt="" width="153" height="34">
     </a>
-    <span class="caption tag">文档</span>
+    <span class="section-name">文档</span>
     <span class="grow"></span>
-    <a class="home" href="../">返回首页</a>
+    <div class="theme" role="group" aria-label="外观">
+      <button type="button" data-theme-set="light" aria-pressed="false" title="浅色" aria-label="浅色"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M12.6 3.4l-1 1M4.4 11.6l-1 1"/></svg></button>
+      <button type="button" data-theme-set="system" aria-pressed="true" title="跟随系统" aria-label="跟随系统"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="8" rx="1.5"/><path d="M6 14h4M8 11v3"/></svg></button>
+      <button type="button" data-theme-set="dark" aria-pressed="false" title="深色" aria-label="深色"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.5 5.5 0 0 1 6.4 2.5a5.5 5.5 0 1 0 7.1 7.1z"/></svg></button>
+    </div>
     <button class="menu" id="menu" type="button" aria-controls="sidebar" aria-expanded="false">目录</button>
   </header>
 
   <div class="layout">
     <nav class="sidebar" id="sidebar" aria-label="文档目录">
+      <label class="search">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+        <input id="search" type="search" placeholder="搜索页面" autocomplete="off" spellcheck="false" aria-label="搜索页面">
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+      <div class="groups">
 {{sidebar}}
+      </div>
+      <p class="no-match" id="no-match" hidden>没有匹配的页面</p>
     </nav>
 
     <main id="content">
       <article>
-        <p class="caption kicker">{{group}}</p>
-        <h1>{{title}}</h1>
+        <header class="page-head">
+          <p class="kicker"><i class="star" aria-hidden="true"></i>{{group}}</p>
+          <h1>{{title}}</h1>
+        </header>
 {{content}}
       </article>
       <nav class="pager" aria-label="上一页和下一页">{{pager}}</nav>
