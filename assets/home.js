@@ -4,6 +4,40 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
+  // ------------------------------------------------------------------ Platform detection & primary downloads
+  const DOWNLOADS = {
+    macos: {
+      label: "Download for macOS",
+      url: "https://lipidplus.org/releases/v0.9.0/LIPID+-0.9.0-arm64.dmg"
+    },
+    windows: {
+      label: "Download for Windows",
+      url: "https://lipidplus.org/releases/v0.9.0/LIPID+-0.9.0-x64-Setup.exe"
+    }
+  };
+
+  function detectPlatform() {
+    const raw =
+      (navigator.userAgentData && navigator.userAgentData.platform) ||
+      navigator.platform ||
+      navigator.userAgent ||
+      "";
+    return /(?:^|\b)(?:win(?:32|64)?|windows)/i.test(raw) ? "windows" : "macos";
+  }
+
+  const detectedOs = detectPlatform();
+  const primaryDownload = DOWNLOADS[detectedOs];
+  $$("[data-primary-download]").forEach((link) => {
+    link.href = primaryDownload.url;
+    const labelEl = $("[data-primary-label]", link);
+    if (labelEl) {
+      labelEl.textContent = primaryDownload.label;
+    } else {
+      link.setAttribute("aria-label", primaryDownload.label);
+      link.setAttribute("title", primaryDownload.label);
+    }
+  });
+
   // ------------------------------------------------------------------ Toast
   let toastTimer = 0;
   const toastEl = $("#toast");
@@ -88,22 +122,46 @@
     });
   });
 
-  // ------------------------------------------------------------------ Terminal Install Selector & Copy
+  // ------------------------------------------------------------------ Terminal Install Selector, mzML Toggle & Copy
   const CLI_COMMANDS = {
     unix: {
       label: "macOS / Linux",
-      cmd: "curl -fsSL https://github.com/Bowen999/LIPID-PLUS/releases/latest/download/install.sh | bash"
+      base: "curl -fsSL https://lipidplus.org/install.sh | bash",
+      mzml: "curl -fsSL https://lipidplus.org/install.sh | LIPID_PLUS_WITH_MZML=1 bash"
     },
-    source: {
-      label: "From Source",
-      cmd: "git clone https://github.com/Bowen999/LIPID-PLUS && python -m pipeline --input data.msp"
+    win: {
+      label: "Windows",
+      base: "irm https://lipidplus.org/install.ps1 | iex",
+      mzml: "$env:LIPID_PLUS_WITH_MZML='1'; irm https://lipidplus.org/install.ps1 | iex"
     }
   };
 
   const cliCodeEl = $("#cli-code");
   const cliOsLabel = $("#cli-os-label");
   const cliCopyBtn = $("#cli-copy");
-  let currentCliKey = "unix";
+  const cliMzmlInput = $("#cli-mzml");
+  const cliMzmlNote = $("#cli-mzml-note");
+  let currentCliKey = detectedOs === "windows" ? "win" : "unix";
+
+  function getCurrentCliCommand() {
+    const entry = CLI_COMMANDS[currentCliKey] || CLI_COMMANDS.unix;
+    const withMzml = Boolean(cliMzmlInput && cliMzmlInput.checked);
+    return withMzml ? entry.mzml : entry.base;
+  }
+
+  function renderCliState() {
+    const entry = CLI_COMMANDS[currentCliKey] || CLI_COMMANDS.unix;
+    const withMzml = Boolean(cliMzmlInput && cliMzmlInput.checked);
+    if (cliOsLabel) cliOsLabel.textContent = entry.label;
+    if (cliCodeEl) cliCodeEl.textContent = getCurrentCliCommand();
+    if (cliMzmlNote) cliMzmlNote.hidden = !withMzml;
+  }
+
+  if (cliMzmlInput) {
+    cliMzmlInput.checked = false;
+    cliMzmlInput.addEventListener("change", renderCliState);
+  }
+  renderCliState();
 
   $$("[data-cli-mode]").forEach((btn) => {
     btn.addEventListener("click", (e) => {
@@ -111,15 +169,14 @@
       const key = btn.dataset.cliMode;
       if (!CLI_COMMANDS[key]) return;
       currentCliKey = key;
-      if (cliCodeEl) cliCodeEl.textContent = CLI_COMMANDS[key].cmd;
-      if (cliOsLabel) cliOsLabel.textContent = CLI_COMMANDS[key].label;
+      renderCliState();
       closeMenus(null);
     });
   });
 
   if (cliCopyBtn) {
     cliCopyBtn.addEventListener("click", async () => {
-      const text = CLI_COMMANDS[currentCliKey].cmd;
+      const text = getCurrentCliCommand();
       try {
         await navigator.clipboard.writeText(text);
       } catch (_) {
@@ -153,7 +210,7 @@
   $$(".dl-item.disabled").forEach((btn) => {
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
-      showToast("Coming soon — macOS Apple Silicon is currently available");
+      showToast("Coming soon — macOS Apple Silicon and Windows 64-bit are currently available");
     });
   });
 })();
