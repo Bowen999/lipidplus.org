@@ -240,45 +240,33 @@
     }
   });
 
-  // ------------------------------------------------------------------ Terminal Install Selector, mzML Toggle & Copy
+  // ------------------------------------------------------------------ Terminal Install Selector & Copy
   const CLI_COMMANDS = {
     unix: {
       label: "macOS / Linux",
-      base: "curl -fsSL https://lipidplus.org/install.sh | bash",
-      mzml: "curl -fsSL https://lipidplus.org/install.sh | LIPID_PLUS_WITH_MZML=1 bash"
+      cmd: "curl -fsSL https://lipidplus.org/install.sh | bash"
     },
     win: {
       label: "Windows",
-      base: "irm https://lipidplus.org/install.ps1 | iex",
-      mzml: "$env:LIPID_PLUS_WITH_MZML='1'; irm https://lipidplus.org/install.ps1 | iex"
+      cmd: "irm https://lipidplus.org/install.ps1 | iex"
     }
   };
 
   const cliCodeEl = $("#cli-code");
   const cliOsLabel = $("#cli-os-label");
   const cliCopyBtn = $("#cli-copy");
-  const cliMzmlInput = $("#cli-mzml");
-  const cliMzmlNote = $("#cli-mzml-note");
   let currentCliKey = "unix";
   let userPickedCli = false;
 
   function getCurrentCliCommand() {
     const entry = CLI_COMMANDS[currentCliKey] || CLI_COMMANDS.unix;
-    const withMzml = Boolean(cliMzmlInput && cliMzmlInput.checked);
-    return withMzml ? entry.mzml : entry.base;
+    return entry.cmd;
   }
 
   function renderCliState() {
     const entry = CLI_COMMANDS[currentCliKey] || CLI_COMMANDS.unix;
-    const withMzml = Boolean(cliMzmlInput && cliMzmlInput.checked);
     if (cliOsLabel) cliOsLabel.textContent = entry.label;
-    if (cliCodeEl) cliCodeEl.textContent = getCurrentCliCommand();
-    if (cliMzmlNote) cliMzmlNote.hidden = !withMzml;
-  }
-
-  if (cliMzmlInput) {
-    cliMzmlInput.checked = false;
-    cliMzmlInput.addEventListener("change", renderCliState);
+    if (cliCodeEl) cliCodeEl.textContent = entry.cmd;
   }
 
   $$("[data-cli-mode]").forEach((btn) => {
