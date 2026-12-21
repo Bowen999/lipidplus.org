@@ -45,13 +45,6 @@
   </header>
 
   <main class="page">
-    <div class="announce-wrap">
-      <div class="announce">
-        <span>LIPID+ v0.9.0 is here — compositional MS/MS decoding, native RPLC &amp; HILIC support, and calibrated sample-level FDR</span>
-        <a class="announce-link" href="docs/overview">Learn more</a>
-      </div>
-    </div>
-
     <section class="hero" aria-labelledby="hero-title">
       <h1 class="hero-title" id="hero-title">LIPID+</h1>
       <p class="hero-sub">
@@ -104,9 +97,7 @@
       <p class="hero-platform-note" id="hero-platform-note" hidden></p>
     </section>
 
-    <section class="showcase" id="showcase" aria-labelledby="showcase-title">
-      <h2 class="showcase-title" id="showcase-title">One engine, annotate anywhere</h2>
-
+    <section class="showcase" id="showcase" aria-label="Interface preview">
       <div class="tab-track" role="tablist" aria-label="Interface preview">
         <button type="button" class="tab-btn" role="tab" id="tab-desktop" data-tab="desktop" aria-selected="true" aria-controls="panel-desktop" tabindex="0">Desktop</button>
         <button type="button" class="tab-btn" role="tab" id="tab-terminal" data-tab="terminal" aria-selected="false" aria-controls="panel-terminal" tabindex="-1">Terminal</button>
@@ -267,38 +258,6 @@
       </div>
     </div>
   </footer>
-
-  <div class="dl-modal-backdrop" id="dl-modal" hidden>
-    <div class="dl-modal" role="dialog" aria-modal="true" aria-labelledby="dl-modal-title" tabindex="-1">
-      <div class="dl-modal-head">
-        <div class="dl-modal-title-wrap">
-          <span class="dl-modal-badge">v0.9.0</span>
-          <h3 class="dl-modal-title" id="dl-modal-title"></h3>
-        </div>
-        <button type="button" class="dl-modal-close" data-modal-close aria-label="Close">
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-            <path d="M4 4l8 8M12 4l-8 8"/>
-          </svg>
-        </button>
-      </div>
-
-      <div class="dl-modal-meta">
-        <a class="dl-modal-fallback" id="dl-modal-fallback" href="#">Download didn't start?</a>
-        <div class="dl-modal-sha">
-          <span class="dl-sha-label">SHA-256</span>
-          <code class="dl-sha-val" id="dl-modal-sha"></code>
-          <button type="button" class="dl-inline-copy" id="dl-modal-sha-copy" aria-label="Copy SHA-256">Copy</button>
-        </div>
-      </div>
-
-      <ol class="dl-steps" id="dl-modal-steps"></ol>
-
-      <div class="dl-modal-foot">
-        <a class="dl-modal-docs" href="docs/install">Full Install Guide →</a>
-        <button type="button" class="btn-secondary dl-modal-done" data-modal-close>Done</button>
-      </div>
-    </div>
-  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

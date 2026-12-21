@@ -33,7 +33,7 @@ LIPID+ v0.9.0 提供 **桌面版（macOS Apple Silicon / Windows 64 位）** 与
 - **macOS（Apple Silicon）**：[`LIPID+-0.9.0-arm64.dmg`](https://lipidplus.org/releases/v0.9.0/LIPID+-0.9.0-arm64.dmg)（[SHA-256 校验](https://lipidplus.org/releases/v0.9.0/LIPID+-0.9.0-arm64.dmg.sha256)）
 - **Windows（64 位）**：[`LIPID+-0.9.0-x64-Setup.exe`](https://lipidplus.org/releases/v0.9.0/LIPID+-0.9.0-x64-Setup.exe)（[SHA-256 校验](https://lipidplus.org/releases/v0.9.0/LIPID+-0.9.0-x64-Setup.exe.sha256)）
 
-下载后，macOS 双击 `.dmg` 将 `LIPID+.app` 拖入 **应用程序（Applications）** 文件夹；Windows 双击 `.exe` 按向导完成安装（默认安装到当前用户目录，无需管理员权限）。
+下载后，macOS 双击 `.dmg` 按安装窗口内置的两步指引将 `LIPID+.app` 拖入 **应用程序（Applications）** 文件夹；Windows 双击 `.exe` 按向导完成安装（默认安装到当前用户目录，无需管理员权限）。
 
 ### 2. 首次打开放行（Gatekeeper / SmartScreen）
 

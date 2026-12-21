@@ -4,18 +4,14 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
-  // ------------------------------------------------------------------ Release metadata & platform configs
+  // ------------------------------------------------------------------ Release URLs & platform configs
   const INSTALLERS = {
     macos: {
-      title: "Downloading LIPID+ 0.9.0 for macOS (Apple Silicon)",
-      url: "https://lipidplus.org/releases/v0.9.0/LIPID+-0.9.0-arm64.dmg",
-      sha256: "1297afb1609c71c9a01d32993b9fd164246dd57818d482b94f036fc69d5492ed",
-      quarantineCmd: 'xattr -dr com.apple.quarantine "/Applications/LIPID+.app"'
+      url: "https://lipidplus.org/releases/v0.9.0/LIPID+-0.9.0-arm64.dmg"
     },
     windows: {
-      title: "Downloading LIPID+ 0.9.0 for Windows (64-bit)",
       url: "https://lipidplus.org/releases/v0.9.0/LIPID+-0.9.0-x64-Setup.exe",
-      sha256: "0a96025199790d205ea601367d830484be1e59c6c12747864f0485e5e7f89e65"
+      toast: "Downloading for Windows — if SmartScreen appears, click More info → Run anyway"
     }
   };
 
@@ -129,12 +125,12 @@
   // ------------------------------------------------------------------ Clipboard & Toast
   let toastTimer = 0;
   const toastEl = $("#toast");
-  function showToast(msg) {
+  function showToast(msg, durationMs = 2400) {
     if (!toastEl) return;
     toastEl.textContent = msg;
     toastEl.classList.add("on");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove("on"), 2400);
+    toastTimer = setTimeout(() => toastEl.classList.remove("on"), durationMs);
   }
 
   async function copyText(text) {
@@ -178,6 +174,9 @@
   });
 
   document.addEventListener("click", () => closeMenus(null));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeMenus(null);
+  });
 
   // ------------------------------------------------------------------ Showcase Tabs (Desktop / Terminal)
   const stageFrame = $("#stage-frame");
@@ -226,6 +225,19 @@
     const jumper = e.target && e.target.closest ? e.target.closest("[data-jump-cli]") : null;
     if (!jumper) return;
     jumpToCli(e);
+  });
+
+  // ------------------------------------------------------------------ Download click hints
+  document.addEventListener("click", (e) => {
+    const link = e.target && e.target.closest ? e.target.closest("a[data-download-platform]") : null;
+    if (!link) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (typeof e.button === "number" && e.button !== 0)) return;
+    const platform = link.dataset.downloadPlatform;
+    closeMenus(null);
+    // macOS .dmg downloads natively with no modal/toast (2-step guide lives inside the .dmg window)
+    if (platform === "windows" && INSTALLERS.windows.toast) {
+      showToast(INSTALLERS.windows.toast, 6000);
+    }
   });
 
   // ------------------------------------------------------------------ Terminal Install Selector, mzML Toggle & Copy
@@ -367,125 +379,6 @@
     }
   });
 
-  // ------------------------------------------------------------------ Post-Download Quick-Start Modal
-  const modalBackdrop = $("#dl-modal");
-  const modalDialog = modalBackdrop ? $(".dl-modal", modalBackdrop) : null;
-  const modalTitle = $("#dl-modal-title");
-  const modalFallback = $("#dl-modal-fallback");
-  const modalSha = $("#dl-modal-sha");
-  const modalShaCopy = $("#dl-modal-sha-copy");
-  const modalSteps = $("#dl-modal-steps");
-  let lastTriggerEl = null;
-  let activeModalSha = "";
-
-  function flashInlineCopy(btn, msg) {
-    if (!btn) return;
-    const prev = btn.textContent;
-    btn.textContent = "Copied";
-    btn.classList.add("copied");
-    showToast(msg);
-    setTimeout(() => {
-      btn.textContent = prev;
-      btn.classList.remove("copied");
-    }, 1600);
-  }
-
-  function renderModalSteps(platform) {
-    if (!modalSteps) return;
-    if (platform === "windows") {
-      modalSteps.innerHTML = [
-        '<li><span class="dl-step-num">1</span><div class="dl-step-body"><strong>First-time Windows SmartScreen unblock</strong><p>Double-click <code>LIPID+-0.9.0-x64-Setup.exe</code>. If Windows shows <em>"Windows protected your PC"</em>, click <strong>More info</strong> &rarr; <strong>Run anyway</strong>.</p></div></li>',
-        '<li><span class="dl-step-num">2</span><div class="dl-step-body"><strong>Run the setup wizard</strong><p>Follow the prompts to finish installation (installs per-user; no administrator privileges required).</p></div></li>',
-        '<li><span class="dl-step-num">3</span><div class="dl-step-body"><strong>Install the LIPID+ Engine</strong><p>Open <strong>LIPID+</strong> and click <strong>Install LIPID+ Engine</strong>. Requires Python 3.10&ndash;3.13 with <em>Add python.exe to PATH</em> checked (<a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Download Python</a>). Optionally check <strong>Include mzML support</strong> for mzCrest (PolyForm Noncommercial 1.0.0).</p></div></li>'
-      ].join("");
-      return;
-    }
-
-    const qCmd = INSTALLERS.macos.quarantineCmd;
-    modalSteps.innerHTML = [
-      '<li><span class="dl-step-num">1</span><div class="dl-step-body"><strong>Install the app</strong><p>Open <code>LIPID+-0.9.0-arm64.dmg</code> and drag <code>LIPID+.app</code> into <strong>Applications</strong>.</p></div></li>',
-      '<li><span class="dl-step-num">2</span><div class="dl-step-body"><strong>First-time macOS Gatekeeper unblock</strong><p>If macOS shows <em>"LIPID+.app" Not Opened</em>, click <strong>Done</strong>, then open <strong>System Settings &rarr; Privacy &amp; Security</strong>, scroll down, and click <strong>Open Anyway</strong>. Or run in Terminal:</p><div class="dl-cmd-box"><code>' + qCmd + '</code><button type="button" class="dl-inline-copy" data-copy-cmd>Copy</button></div></div></li>',
-      '<li><span class="dl-step-num">3</span><div class="dl-step-body"><strong>Install the LIPID+ Engine</strong><p>Launch <strong>LIPID+</strong> and click <strong>Install LIPID+ Engine</strong>. Requires Python 3.10&ndash;3.13 (<a href="https://www.python.org/downloads/" target="_blank" rel="noopener">Download Python</a>). Optionally check <strong>Include mzML support</strong> for mzCrest (PolyForm Noncommercial 1.0.0).</p></div></li>'
-    ].join("");
-  }
-
-  function openDownloadModal(platform, triggerEl) {
-    const info = INSTALLERS[platform];
-    if (!info || !modalBackdrop) return;
-    lastTriggerEl = triggerEl || document.activeElement;
-    activeModalSha = info.sha256;
-    if (modalTitle) modalTitle.textContent = info.title;
-    if (modalFallback) modalFallback.setAttribute("href", info.url);
-    if (modalSha) modalSha.textContent = info.sha256;
-    renderModalSteps(platform);
-    closeMenus(null);
-    modalBackdrop.hidden = false;
-    if (document.body) document.body.classList.add("modal-open");
-    if (modalDialog && typeof modalDialog.focus === "function") {
-      modalDialog.focus();
-    }
-  }
-
-  function closeDownloadModal() {
-    if (!modalBackdrop || modalBackdrop.hidden) return;
-    modalBackdrop.hidden = true;
-    if (document.body) document.body.classList.remove("modal-open");
-    if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
-      lastTriggerEl.focus();
-    }
-    lastTriggerEl = null;
-  }
-
-  document.addEventListener("click", (e) => {
-    const link = e.target && e.target.closest ? e.target.closest("a[data-download-platform]") : null;
-    if (!link) return;
-    if (modalBackdrop && modalBackdrop.contains(link)) return;
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (typeof e.button === "number" && e.button !== 0)) return;
-    const platform = link.dataset.downloadPlatform;
-    if (!INSTALLERS[platform]) return;
-    // Allow native browser download while opening contextual setup guide
-    openDownloadModal(platform, link);
-  });
-
-  if (modalBackdrop) {
-    modalBackdrop.addEventListener("click", (e) => {
-      if (e.target === modalBackdrop) {
-        closeDownloadModal();
-        return;
-      }
-      const closeBtn = e.target && e.target.closest ? e.target.closest("[data-modal-close]") : null;
-      if (closeBtn) {
-        closeDownloadModal();
-        return;
-      }
-      const cmdBtn = e.target && e.target.closest ? e.target.closest("[data-copy-cmd]") : null;
-      if (cmdBtn) {
-        copyText(INSTALLERS.macos.quarantineCmd).then(() => {
-          flashInlineCopy(cmdBtn, "Gatekeeper command copied");
-        });
-      }
-    });
-  }
-
-  if (modalShaCopy) {
-    modalShaCopy.addEventListener("click", () => {
-      if (!activeModalSha) return;
-      copyText(activeModalSha).then(() => {
-        flashInlineCopy(modalShaCopy, "SHA-256 checksum copied");
-      });
-    });
-  }
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      if (modalBackdrop && !modalBackdrop.hidden) {
-        closeDownloadModal();
-      } else {
-        closeMenus(null);
-      }
-    }
-  });
-
   $$(".dl-item.disabled").forEach((btn) => {
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -499,8 +392,7 @@
       detectPlatform,
       detectPlatformAsync,
       applyPlatform,
-      openDownloadModal,
-      closeDownloadModal,
+      showToast,
       INSTALLERS,
       PLATFORM_CTA,
       CLI_COMMANDS
