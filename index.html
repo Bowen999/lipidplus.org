@@ -39,7 +39,7 @@
         <a class="nav-link" href="docs/">Docs</a>
         <a class="nav-link hide-sm" href="docs/install">Install</a>
         <a class="nav-link hide-sm" href="#showcase" data-jump-cli>CLI</a>
-        <a class="nav-cta" href="https://lipidplus.org/releases/v0.9.0/LIPID+-0.9.0-arm64.dmg" data-primary-download>Download</a>
+        <a class="nav-cta" href="https://lipidplus.org/releases/v0.9.0/LIPID+-0.9.0-arm64.dmg" data-primary-download data-download-platform="macos">Download</a>
       </nav>
     </div>
   </header>
@@ -61,7 +61,7 @@
       <div class="cta-row">
         <div class="split-wrap">
           <div class="split-btn">
-            <a class="split-main" href="https://lipidplus.org/releases/v0.9.0/LIPID+-0.9.0-arm64.dmg" data-primary-download>
+            <a class="split-main" href="https://lipidplus.org/releases/v0.9.0/LIPID+-0.9.0-arm64.dmg" data-primary-download data-download-platform="macos">
               <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M8 2.5v8M4.75 7.5 8 10.75l3.25-3.25M2.75 12.75h10.5"/>
               </svg>
@@ -74,17 +74,17 @@
             </button>
           </div>
           <div class="dl-menu" role="menu" hidden>
-            <a class="dl-item" role="menuitem" href="https://lipidplus.org/releases/v0.9.0/LIPID+-0.9.0-arm64.dmg">
+            <a class="dl-item" role="menuitem" href="https://lipidplus.org/releases/v0.9.0/LIPID+-0.9.0-arm64.dmg" data-download-platform="macos">
               <span>macOS (Apple Silicon)</span>
               <span class="dl-tag">.dmg</span>
             </a>
-            <a class="dl-item" role="menuitem" href="https://lipidplus.org/releases/v0.9.0/LIPID+-0.9.0-x64-Setup.exe">
+            <a class="dl-item" role="menuitem" href="https://lipidplus.org/releases/v0.9.0/LIPID+-0.9.0-x64-Setup.exe" data-download-platform="windows">
               <span>Windows (64-bit)</span>
               <span class="dl-tag">.exe</span>
             </a>
             <button type="button" class="dl-item disabled" role="menuitem" aria-disabled="true">
               <span>macOS (Intel)</span>
-              <span class="dl-tag">Coming soon</span>
+              <span class="dl-tag">CLI only</span>
             </button>
             <button type="button" class="dl-item disabled" role="menuitem" aria-disabled="true">
               <span>Linux (AppImage)</span>
@@ -98,8 +98,10 @@
           </div>
         </div>
 
-        <button type="button" class="btn-secondary" data-jump-cli>Install CLI</button>
+        <a class="btn-secondary" id="hero-secondary-cta" href="#showcase" data-jump-cli>Install CLI</a>
       </div>
+
+      <p class="hero-platform-note" id="hero-platform-note" hidden></p>
     </section>
 
     <section class="showcase" id="showcase" aria-labelledby="showcase-title">
@@ -158,7 +160,7 @@
       <div class="stage-actions" data-actions="desktop">
         <div class="split-wrap">
           <div class="split-btn">
-            <a class="split-main" href="https://lipidplus.org/releases/v0.9.0/LIPID+-0.9.0-arm64.dmg" data-primary-download>
+            <a class="split-main" href="https://lipidplus.org/releases/v0.9.0/LIPID+-0.9.0-arm64.dmg" data-primary-download data-download-platform="macos">
               <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M8 2.5v8M4.75 7.5 8 10.75l3.25-3.25M2.75 12.75h10.5"/>
               </svg>
@@ -171,17 +173,17 @@
             </button>
           </div>
           <div class="dl-menu up" role="menu" hidden>
-            <a class="dl-item" role="menuitem" href="https://lipidplus.org/releases/v0.9.0/LIPID+-0.9.0-arm64.dmg">
+            <a class="dl-item" role="menuitem" href="https://lipidplus.org/releases/v0.9.0/LIPID+-0.9.0-arm64.dmg" data-download-platform="macos">
               <span>macOS (Apple Silicon)</span>
               <span class="dl-tag">.dmg</span>
             </a>
-            <a class="dl-item" role="menuitem" href="https://lipidplus.org/releases/v0.9.0/LIPID+-0.9.0-x64-Setup.exe">
+            <a class="dl-item" role="menuitem" href="https://lipidplus.org/releases/v0.9.0/LIPID+-0.9.0-x64-Setup.exe" data-download-platform="windows">
               <span>Windows (64-bit)</span>
               <span class="dl-tag">.exe</span>
             </a>
             <button type="button" class="dl-item disabled" role="menuitem" aria-disabled="true">
               <span>macOS (Intel)</span>
-              <span class="dl-tag">Coming soon</span>
+              <span class="dl-tag">CLI only</span>
             </button>
             <button type="button" class="dl-item disabled" role="menuitem" aria-disabled="true">
               <span>Linux (AppImage)</span>
@@ -230,6 +232,8 @@
           <a class="btn-secondary" href="docs/install">Install Guide</a>
         </div>
 
+        <p class="cli-prereq">Requires Python 3.10–3.13 · ~1.5 GB disk · No admin/sudo required</p>
+
         <div class="cli-options">
           <label class="cli-toggle" for="cli-mzml">
             <input type="checkbox" id="cli-mzml">
@@ -263,6 +267,38 @@
       </div>
     </div>
   </footer>
+
+  <div class="dl-modal-backdrop" id="dl-modal" hidden>
+    <div class="dl-modal" role="dialog" aria-modal="true" aria-labelledby="dl-modal-title" tabindex="-1">
+      <div class="dl-modal-head">
+        <div class="dl-modal-title-wrap">
+          <span class="dl-modal-badge">v0.9.0</span>
+          <h3 class="dl-modal-title" id="dl-modal-title"></h3>
+        </div>
+        <button type="button" class="dl-modal-close" data-modal-close aria-label="Close">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 4l8 8M12 4l-8 8"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="dl-modal-meta">
+        <a class="dl-modal-fallback" id="dl-modal-fallback" href="#">Download didn't start?</a>
+        <div class="dl-modal-sha">
+          <span class="dl-sha-label">SHA-256</span>
+          <code class="dl-sha-val" id="dl-modal-sha"></code>
+          <button type="button" class="dl-inline-copy" id="dl-modal-sha-copy" aria-label="Copy SHA-256">Copy</button>
+        </div>
+      </div>
+
+      <ol class="dl-steps" id="dl-modal-steps"></ol>
+
+      <div class="dl-modal-foot">
+        <a class="dl-modal-docs" href="docs/install">Full Install Guide →</a>
+        <button type="button" class="btn-secondary dl-modal-done" data-modal-close>Done</button>
+      </div>
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

@@ -2,28 +2,31 @@
 title: 安装
 ---
 
-LIPID+ v0.9.0 提供 **桌面版（macOS / Windows）** 与 **命令行 CLI（macOS / Linux / Windows）** 两种使用方式，底层共用同一套本地引擎与冻结模型。
+LIPID+ v0.9.0 提供 **桌面版（macOS Apple Silicon / Windows 64 位）** 与 **命令行 CLI（macOS / Linux / Windows）** 两种使用方式，底层共用同一套本地引擎与冻结模型。
 
 ## 系统要求
 
 | 平台 | 架构与版本 | 桌面版 | 命令行 CLI | 可选 mzML（mzCrest） |
 | --- | --- | --- | --- | --- |
-| **macOS** | macOS 13 (Ventura) 及以上，Apple Silicon (`arm64`) | 支持（`.dmg`） | 支持（`bash`） | 支持 |
-| **Windows** | Windows 10 / 11，64 位 (`x64`) | 支持（`.exe`） | 支持（PowerShell 5.1 / 7） | 支持 |
-| **Linux** | 64 位 (`x86_64`) | 即将推出 | 支持（`bash`） | 支持 |
+| **macOS（Apple Silicon）** | macOS 13 (Ventura) 及以上，M1–M4 (`arm64`) | 支持（`.dmg`） | 支持（`bash`） | 支持（预编译） |
+| **macOS（Intel）** | macOS 13 及以上 (`x86_64`) | 仅限 Apple Silicon | 支持（`bash`） | 需本地自行编译或使用 `.msp`/`.mgf`/特征表 |
+| **Windows** | Windows 10 / 11，64 位 (`x64`) | 支持（`.exe`） | 支持（PowerShell 5.1 / 7） | 支持（预编译） |
+| **Linux** | 64 位 (`x86_64`) | 即将推出 | 支持（`bash`） | 支持（预编译） |
 
 安装前请确认本机满足以下条件：
 
 - **Python 3.10–3.13**（推荐 3.11 或 3.12）。安装脚本会自动创建独立虚拟环境，不会修改系统 Python。
     - **macOS**：可使用 Homebrew（`brew install python@3.12`）或从 [python.org/downloads](https://www.python.org/downloads/) 安装。
-    - **Windows**：从 [python.org/downloads](https://www.python.org/downloads/) 安装 Python 3.11 / 3.12，安装时建议勾选 **Add python.exe to PATH**。
-    - **Linux**：确认已安装 `python3` 及 `python3-venv`（Debian / Ubuntu：`sudo apt install python3 python3-venv`）。
+    - **Windows**：从 [python.org/downloads](https://www.python.org/downloads/) 安装 Python 3.11 / 3.12，安装时务必勾选 **Add python.exe to PATH**。
+    - **Linux**：确认已安装 `python3` 及 `python3-venv`（Debian / Ubuntu：`sudo apt install python3 python3-venv`；如使用 Conda / Mamba 环境，也可通过 `LIPID_PLUS_PYTHON` 指定解释器）。
 - **磁盘空间**：至少预留 **1.5 GB** 可用空间（安装包约 0.17 GB、程序与冻结模型约 0.31 GB、虚拟环境依赖约 0.93 GB；临时解压目录位于安装目录内，不占用 `/tmp` 或 `%TEMP%`）。
 - **网络与权限**：全程无需 `sudo` 或管理员权限。仅安装阶段需要联网下载程序包与 Python 依赖；安装完成后注释完全在本地离线运行。
 
 ## 桌面版
 
 桌面版内置一键引擎安装向导，适合日常交互式分析与可视化结果浏览。
+
+> **注意** macOS 桌面版目前仅支持 **Apple Silicon（M1–M4）**。如使用 **Intel Mac** 或 **Linux**，请直接使用下方 [命令行](#命令行) 安装 CLI。
 
 ### 1. 下载安装包
 
@@ -34,23 +37,23 @@ LIPID+ v0.9.0 提供 **桌面版（macOS / Windows）** 与 **命令行 CLI（ma
 
 ### 2. 首次打开放行（Gatekeeper / SmartScreen）
 
-> **注意** v0.9.0 桌面安装包尚未进行商业代码签名，首次打开时操作系统会弹出未知开发者提示，按以下两步放行即可。
+> **注意** v0.9.0 桌面安装包尚未进行商业代码签名，首次打开时操作系统会弹出安全确认提示，按以下两步放行即可。
 
-**macOS（Gatekeeper）**
+#### macOS（Gatekeeper，macOS 15+）
 
-1. 双击打开 `LIPID+` 时如提示“无法打开”或“无法验证开发者”，先点击 **完成 / 好** 关闭提示框。
-2. 打开 **系统设置 → 隐私与安全性**，向下滚动找到针对 `LIPID+` 的拦截记录，点击 **仍要打开** 并输入开机密码确认。
+1. 双击打开 `LIPID+.app` 时如弹出 *`"LIPID+.app" Not Opened`*（“无法打开” / “未打开”），点击 **完成（Done）** 关闭弹窗。
+2. 打开 **系统设置 → 隐私与安全性（System Settings → Privacy & Security）**，向下滚动找到针对 `LIPID+` 的拦截提示，点击 **仍要打开（Open Anyway）** 并通过密码或触控 ID 确认。
 
-如偏好命令行，也可以直接移除隔离属性后打开：
+如偏好命令行，也可以直接移除隔离属性后双击打开：
 
 ```bash
 xattr -dr com.apple.quarantine "/Applications/LIPID+.app"
 ```
 
-**Windows（SmartScreen）**
+#### Windows（SmartScreen）
 
-1. 双击 `.exe` 安装程序时如弹出“Windows 已保护你的电脑”，点击窗口中的 **更多信息（More info）**。
-2. 点击底部出现的 **仍要运行（Run anyway）** 继续安装。
+1. 双击 `LIPID+-0.9.0-x64-Setup.exe` 时如弹出 *“Windows 已保护你的电脑”（Windows protected your PC）*，点击弹窗中的 **更多信息（More info）**。
+2. 点击底部出现的 **仍要运行（Run anyway）** 按钮继续安装向导。
 
 ### 3. 应用内一键安装 LIPID+ 引擎
 
@@ -62,7 +65,7 @@ xattr -dr com.apple.quarantine "/Applications/LIPID+.app"
 
 ## 命令行
 
-命令行安装脚本会在不改动系统环境的前提下创建独立目录并注册 `lipid_plus` 命令，桌面版也会自动识别同一套安装环境。
+命令行安装脚本会在不改动系统环境的前提下创建独立目录并注册 `lipid_plus` 命令，支持 **macOS（Apple Silicon 与 Intel）**、**Linux（x86_64）** 与 **Windows（x64）**；桌面版也会自动识别同一套安装环境。
 
 ### macOS / Linux
 
@@ -72,13 +75,15 @@ xattr -dr com.apple.quarantine "/Applications/LIPID+.app"
 curl -fsSL https://lipidplus.org/install.sh | bash
 ```
 
-包含可选 mzML 支持（同时安装 `mzcrest`）：
+包含可选 mzML 支持（同时安装 `mzcrest`，预编译版本支持 Apple Silicon macOS 与 x86_64 Linux）：
 
 ```bash
 curl -fsSL https://lipidplus.org/install.sh | LIPID_PLUS_WITH_MZML=1 bash
 ```
 
-默认安装到 `~/.lipid_plus`，命令入口链接到 `~/.local/bin/lipid_plus`。如终端提示 `command not found`，请将 `~/.local/bin` 加入 `PATH` 并重新打开终端。
+- 默认安装到 `~/.lipid_plus`，命令入口链接到 `~/.local/bin/lipid_plus`。如终端提示 `command not found`，请将 `~/.local/bin` 加入 `PATH` 并重新打开终端。
+- **Linux 提示**：Debian / Ubuntu 上如缺少 `venv` 模块，请先执行 `sudo apt install python3 python3-venv`。
+- **Intel Mac 提示**：CLI 注释引擎完全支持 Intel Mac；如需读取 `.mzML`，请自行编译 `mzcrest` 并通过环境变量 `LIPID_PLUS_MZCREST` 指定可执行文件路径。
 
 ### Windows（PowerShell）
 
